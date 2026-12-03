@@ -1,7 +1,8 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { after, NextRequest, NextResponse } from 'next/server'
 import nodemailer from 'nodemailer'
-import { deliverLead, escapeHtml, stringField, utmField } from '@/lib/leads'
+import { deliverLead, escapeHtml, stringField, utmField, type WebsiteLead } from '@/lib/leads'
 import { trialPlan } from '@/lib/pricing'
+import { scheduleTrialLeadWebhook } from '@/lib/trial-webhook'
 
 export async function POST(request: NextRequest) {
   let body: Record<string, unknown>
@@ -30,19 +31,21 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Name and email are required' }, { status: 400 })
   }
 
+  const lead: WebsiteLead = {
+    type: 'trial',
+    name,
+    email,
+    phone,
+    company,
+    message,
+    plan,
+    source,
+    utm,
+    teamSize,
+  }
+
   const result = await deliverLead({
-    lead: {
-      type: 'trial',
-      name,
-      email,
-      phone,
-      company,
-      message,
-      plan,
-      source,
-      utm,
-      teamSize,
-    },
+    lead,
     sendEmail: async () => {
       const transporter = nodemailer.createTransport({
         host: 'smtp.gmail.com',
@@ -86,6 +89,11 @@ export async function POST(request: NextRequest) {
       { status: 500 }
     )
   }
+
+  // Ping the trial bot after the response is sent. The Firestore save and
+  // office email above have already finished. A slow or failed ping stays
+  // off this response.
+  scheduleTrialLeadWebhook(lead, { after })
 
   return NextResponse.json(
     { success: true, saved: result.saved, emailed: result.emailed },

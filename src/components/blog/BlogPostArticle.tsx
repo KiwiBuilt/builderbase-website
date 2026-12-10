@@ -33,16 +33,12 @@ function jumpToHeading(event: MouseEvent<HTMLAnchorElement>, id: string) {
 
 export function ArticleToc({ headings }: { headings: TocHeading[] }) {
   return (
-    <nav aria-label="In this article" className="mb-8 rounded-xl border border-yellow-200 bg-yellow-50 px-5 py-4">
-      <p className="text-sm font-bold uppercase tracking-wide text-yellow-950">In this article</p>
-      <ol className="mt-3 space-y-2">
+    <nav aria-label="In this article" className="blog-toc">
+      <p className="blog-toc-label">In this article</p>
+      <ol className="blog-toc-list">
         {headings.map((heading) => (
-          <li key={heading.id} className={heading.level === 3 ? 'pl-4' : undefined}>
-            <a
-              href={`#${heading.id}`}
-              onClick={(event) => jumpToHeading(event, heading.id)}
-              className="text-sm text-gray-800 hover:text-yellow-800"
-            >
+          <li key={heading.id} className={heading.level >= 3 ? 'blog-toc-sub' : undefined}>
+            <a href={`#${heading.id}`} onClick={(event) => jumpToHeading(event, heading.id)}>
               {heading.text}
             </a>
           </li>
@@ -61,51 +57,49 @@ export default function BlogPostArticle(props: BlogArticleFields) {
   const showIndex = shouldShowToc(props.showToc, props.headings)
 
   return (
-    <article className="blog-article bg-white">
+    <article className="blog-article">
       {props.featuredImage ? (
         <img
           src={props.featuredImage}
           alt={props.featuredImageAlt || props.title}
-          className="h-72 w-full object-cover md:h-[420px]"
+          className="blog-article-hero"
         />
       ) : null}
-      <div className="mx-auto w-full max-w-3xl px-4 py-12">
-        <nav className="mb-6 text-sm text-gray-500">
-          <Link href="/" className="hover:text-gray-900">Home</Link>
+      <div className="blog-reading-column blog-article-wrap">
+        <nav className="blog-article-crumb" aria-label="Breadcrumb">
+          <Link href="/">Home</Link>
           <span> / </span>
-          <Link href="/blog" className="hover:text-gray-900">Blog</Link>
+          <Link href="/blog">Blog</Link>
           <span> / </span>
           <span>{props.title}</span>
         </nav>
-        <p className="mb-3 inline-block rounded-full bg-yellow-100 px-3 py-1 text-xs font-semibold text-yellow-900">
-          {props.category}
-        </p>
-        <h1 className="text-4xl font-bold text-gray-900">{props.title}</h1>
-        {props.excerpt ? <p className="mt-4 text-lg text-gray-600">{props.excerpt}</p> : null}
-        <p className="mt-4 text-sm text-gray-500">
-          <span>{props.author}</span>
+        {props.category ? <p className="blog-article-category">{props.category}</p> : null}
+        <h1 className="blog-article-title">{props.title}</h1>
+        {props.excerpt ? <p className="blog-article-excerpt">{props.excerpt}</p> : null}
+        <p className="blog-article-byline">
+          <span className="blog-article-author">{props.author}</span>
           {publishedLabel ? (
             <>
-              <span> · </span>
+              <span aria-hidden="true">·</span>
               <time dateTime={publishedIso || undefined}>Published {publishedLabel}</time>
             </>
           ) : null}
           {showUpdated ? (
             <>
-              <span> · </span>
+              <span aria-hidden="true">·</span>
               <time dateTime={modifiedIso || undefined}>Updated {updatedLabel}</time>
             </>
           ) : null}
         </p>
-        {showIndex ? <div className="mt-8"><ArticleToc headings={props.headings} /></div> : null}
-        <div className="blog-content mt-8" dangerouslySetInnerHTML={{ __html: props.bodyHtml }} />
+        {showIndex ? <ArticleToc headings={props.headings} /> : null}
+        <div className="blog-content" dangerouslySetInnerHTML={{ __html: props.bodyHtml }} />
         {props.faqs.length > 0 ? (
-          <section className="mt-12 border-t border-gray-200 pt-8" id="post-faq">
-            <h2 className="text-2xl font-bold text-gray-900">Frequently asked questions</h2>
+          <section className="blog-faq" id="post-faq">
+            <h2>Frequently asked questions</h2>
             {props.faqs.map((faq) => (
-              <div key={faq.question} className="mt-6">
-                <h3 className="text-xl font-semibold text-gray-900">{faq.question}</h3>
-                <p className="mt-2 text-gray-700">{faq.answer}</p>
+              <div key={faq.question} className="blog-faq-item">
+                <h3>{faq.question}</h3>
+                <p>{faq.answer}</p>
               </div>
             ))}
           </section>
@@ -126,20 +120,21 @@ export function BlogPreviewBanner({
   editHref?: string
   backRef?: Ref<HTMLButtonElement>
 }) {
-  const buttonClass = 'shrink-0 rounded-md bg-gray-900 px-3 py-2 text-sm font-semibold text-white'
+  const action = onBack ? (
+    <button type="button" ref={backRef} onClick={onBack} className="blog-preview-banner-action">
+      Back to editing
+    </button>
+  ) : editHref ? (
+    <Link href={editHref} className="blog-preview-banner-action">
+      Back to editing
+    </Link>
+  ) : null
+
   return (
-    <div className="border-b border-yellow-300 bg-yellow-100">
-      <div className="mx-auto flex w-full max-w-3xl items-center justify-between gap-3 px-4 py-3">
-        <p className="text-sm font-semibold text-yellow-950">{message}</p>
-        {onBack ? (
-          <button type="button" ref={backRef} onClick={onBack} className={buttonClass}>
-            Back to editing
-          </button>
-        ) : editHref ? (
-          <Link href={editHref} className={buttonClass}>
-            Back to editing
-          </Link>
-        ) : null}
+    <div className="blog-preview-banner">
+      <div className="blog-reading-column blog-preview-banner-inner">
+        <p className="blog-preview-banner-message">{message}</p>
+        {action}
       </div>
     </div>
   )

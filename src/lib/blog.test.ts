@@ -10,6 +10,7 @@ import {
   buildPostMetadata,
   formatNzDate,
   htmlToText,
+  readingMinutes,
   postPublishedIso,
   serializeBlogPost,
   slugForTitleChange,
@@ -154,6 +155,15 @@ describe('blog editor fields', () => {
     assert.match(clean, /<p>Hi<\/p>/)
     assert.doesNotMatch(clean, /script|onerror|onclick|javascript/i)
     assert.equal(htmlToText('<p></p>'), '')
+  })
+
+  it('estimates reading time from article text', () => {
+    assert.equal(readingMinutes(''), null)
+    assert.equal(readingMinutes('<p></p>'), null)
+    assert.equal(readingMinutes('<p>one two</p>'), 1)
+    const words = (count: number) => `<p>${Array.from({ length: count }, () => 'word').join(' ')}</p>`
+    assert.equal(readingMinutes(words(220)), 1)
+    assert.equal(readingMinutes(words(330)), 2)
   })
 
   it('keeps figure size, alignment, caption, and text size, and still strips scripts', () => {

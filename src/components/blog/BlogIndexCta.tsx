@@ -10,10 +10,10 @@ export default function BlogIndexCta() {
     <section className="blog-index-cta" aria-label="Start a free trial">
       <div>
         <h2>Ready to run the job from one place?</h2>
-        <p>Costs, diaries, and the team in one system. Start a 14-day trial.</p>
+        <p>Timesheets, job costing, and client updates in one system. We set up a free Essential trial within 24 hours. No credit card.</p>
       </div>
       <button type="button" className="blog-index-cta-action" onClick={() => setOpen(true)}>
-        Start free trial
+        Request free trial
       </button>
       <TrialModal isOpen={open} onClose={() => setOpen(false)} />
     </section>

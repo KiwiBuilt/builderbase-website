@@ -20,7 +20,7 @@ import {
   validateCommentInput,
 } from './blog.ts'
 import { DEFAULT_GEMINI_MODELS, geminiModelCandidates, generationPrompt, parseModelJson } from './gemini.ts'
-import { SITE_LOGO_URL, SITE_URL } from './site.ts'
+import { SITE_LOGO_URL, SITE_OG_IMAGE_URL, SITE_URL } from './site.ts'
 
 const sample = {
   id: 'post1',
@@ -231,9 +231,19 @@ describe('blog metadata', () => {
     assert.equal(metadata.openGraph.url, `${SITE_URL}/blog/${sample.slug}`)
     assert.equal(metadata.openGraph.publishedTime, '2026-11-11T00:00:00.000Z')
     assert.equal(metadata.openGraph.modifiedTime, sample.updatedAt)
+    assert.equal(metadata.openGraph.description, sample.excerpt)
     assert.equal(metadata.openGraph.images[0].url, sample.featuredImage)
     assert.equal(metadata.openGraph.images[0].alt, sample.featuredImageAlt)
     assert.equal(metadata.twitter.card, 'summary_large_image')
+    assert.equal(metadata.twitter.description, sample.excerpt)
+    assert.equal(metadata.twitter.images[0], sample.featuredImage)
+
+    const branded = buildPostMetadata({ ...sample, featuredImage: '', featuredImageAlt: '', metaDescription: '' })
+    assert.equal(branded.description, sample.excerpt)
+    assert.equal(branded.openGraph.type, 'article')
+    assert.equal(branded.openGraph.description, sample.excerpt)
+    assert.equal(branded.openGraph.images[0].url, SITE_OG_IMAGE_URL)
+    assert.equal(branded.twitter.images[0], SITE_OG_IMAGE_URL)
 
     const schema = buildBlogPosting(sample)
     assert.equal(schema['@type'], 'BlogPosting')

@@ -48,10 +48,10 @@ export default function ForClients() {
 
         <div className="mt-12 md:mt-16 rounded-2xl p-6 md:p-10 bg-gray-50">
           <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-4">
-            Included in Basic & Professional Plans
+            Client portal, included on Essential
           </h3>
           <p className="text-base text-gray-700 mb-6 leading-relaxed">
-            Your clients can request to join your team's client portal during onboarding. They'll get instant visibility into their projects without needing additional setup from you.
+            The client portal is part of Essential. You choose who to invite. There is no extra portal fee. When you invite a client, they can follow progress, photos, and the timeline.
           </p>
           <ul className="space-y-3">
             {[

@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import { trackEvent } from '@/lib/analytics'
 import { getLeadAttribution } from '@/lib/attribution'
 import { trackGaEvent } from '@/lib/ga'
+import HoneypotField from './forms/HoneypotField'
 
 interface DemoModalProps {
   isOpen: boolean
@@ -161,6 +162,7 @@ export default function DemoModal({ isOpen, onClose }: DemoModalProps) {
           onSubmit={handleSubmit}
           style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}
         >
+          <HoneypotField />
           {/* Name */}
           <div>
             <label htmlFor="demo_name" className="block font-semibold text-gray-800 mb-2" style={{ fontSize: '14px' }}>

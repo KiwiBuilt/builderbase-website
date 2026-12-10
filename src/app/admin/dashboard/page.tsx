@@ -24,6 +24,8 @@ export default function AdminDashboard() {
   const [activeTab, setActiveTab] = useState('overview')
   const [deletingId, setDeletingId] = useState<string | null>(null)
   const [deleteError, setDeleteError] = useState('')
+  const [blogViews, setBlogViews] = useState<Record<string, number>>({})
+  const [viewsReady, setViewsReady] = useState(false)
 
   useEffect(() => {
     if (status === 'loading') return
@@ -71,10 +73,11 @@ export default function AdminDashboard() {
 
   const loadStats = async () => {
     try {
-      const [blogsRes, commentsRes, leadsRes] = await Promise.all([
+      const [blogsRes, commentsRes, leadsRes, analyticsRes] = await Promise.all([
         fetch('/api/blogs'),
         fetch('/api/comments?pending=true'),
         fetch('/api/leads?summary=1', { cache: 'no-store' }),
+        fetch('/api/analytics?days=365', { cache: 'no-store' }),
       ])
 
       let totalBlogs = 0
@@ -96,6 +99,21 @@ export default function AdminDashboard() {
           newLeads = typeof payload.byStatus?.new === 'number' ? payload.byStatus.new : 0
           leadsUnavailable = false
         }
+      }
+
+      if (analyticsRes.ok) {
+        const analytics = await analyticsRes.json().catch(() => null)
+        const raw = analytics?.blogViews
+        const counts: Record<string, number> = {}
+        if (raw && typeof raw === 'object') {
+          for (const [id, count] of Object.entries(raw as Record<string, unknown>)) {
+            if (typeof count === 'number' && Number.isFinite(count)) counts[id] = count
+          }
+        }
+        setBlogViews(counts)
+        setViewsReady(true)
+      } else {
+        setViewsReady(false)
       }
 
       setStats({
@@ -277,7 +295,13 @@ export default function AdminDashboard() {
                   href: '/admin/leads',
                 },
                 { label: 'Total Blog Posts', value: stats.totalBlogs, color: '#3B82F6' },
-                { label: 'Pending Comments', value: stats.pendingComments, color: '#F59E0B' },
+                {
+                  label: 'Pending Comments',
+                  value: stats.pendingComments,
+                  detail: 'Review, approve, or delete',
+                  color: '#F59E0B',
+                  href: '/admin/comments',
+                },
                 { label: 'Visitor Tracking', value: 'Active', color: '#10B981' },
               ].map((stat) => {
                 const card = (
@@ -359,6 +383,12 @@ export default function AdminDashboard() {
                       <th style={{ padding: '16px', textAlign: 'left', fontWeight: '600', color: '#111827' }}>
                         Status
                       </th>
+                      <th
+                        style={{ padding: '16px', textAlign: 'right', fontWeight: '600', color: '#111827' }}
+                        title="Post views recorded over the last 365 days"
+                      >
+                        Views
+                      </th>
                       <th style={{ padding: '16px', textAlign: 'center', fontWeight: '600', color: '#111827' }}>
                         Actions
                       </th>
@@ -387,6 +417,9 @@ export default function AdminDashboard() {
                           >
                             {blog.published ? 'Published' : 'Draft'}
                           </span>
+                        </td>
+                        <td style={{ padding: '16px', textAlign: 'right', color: '#111827', fontVariantNumeric: 'tabular-nums' }}>
+                          {viewsReady ? (blogViews[blog.id] || 0).toLocaleString('en-NZ') : '—'}
                         </td>
                         <td style={{ padding: '16px', textAlign: 'center' }}>
                           <div style={{ display: 'flex', justifyContent: 'center', gap: '16px' }}>

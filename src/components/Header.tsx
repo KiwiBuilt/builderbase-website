@@ -26,7 +26,7 @@ export default function Header() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden lg:flex items-center gap-6">
             <Link href="/#features" className="text-gray-600 hover:text-gray-900 transition-colors">
               Features
             </Link>
@@ -39,10 +39,16 @@ export default function Header() {
             <Link href="/blog" className="text-gray-600 hover:text-gray-900 transition-colors">
               Blog
             </Link>
+            <Link href="/about" className="text-gray-600 hover:text-gray-900 transition-colors">
+              About
+            </Link>
+            <Link href="/trust" className="text-gray-600 hover:text-gray-900 transition-colors">
+              Trust
+            </Link>
           </nav>
 
           {/* CTA Buttons */}
-          <div className="hidden md:flex items-center gap-4">
+          <div className="hidden lg:flex items-center gap-4">
             <a href="https://app.builderbase.co.nz" className="btn-secondary text-sm">
               Sign In
             </a>
@@ -53,7 +59,7 @@ export default function Header() {
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden"
+            className="lg:hidden"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -64,11 +70,14 @@ export default function Header() {
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
-          <nav className="md:hidden pb-4 flex flex-col gap-4">
+          <nav className="site-mobile-nav lg:hidden flex flex-col gap-4">
             <Link href="/#features" className="text-gray-600 hover:text-gray-900">Features</Link>
             <Link href="/#for-builders" className="text-gray-600 hover:text-gray-900">For Builders</Link>
             <Link href="/#pricing" className="text-gray-600 hover:text-gray-900">Pricing</Link>
             <Link href="/blog" className="text-gray-600 hover:text-gray-900">Blog</Link>
+            <Link href="/about" className="text-gray-600 hover:text-gray-900">About</Link>
+            <Link href="/trust" className="text-gray-600 hover:text-gray-900">Trust</Link>
+            <Link href="/privacy" className="text-gray-600 hover:text-gray-900">Privacy</Link>
             <button onClick={() => setModalOpen(true)} className="btn-primary w-full text-sm">Start Free Trial</button>
           </nav>
         )}

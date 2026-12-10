@@ -1,6 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { getServerSession } from 'next-auth/next'
+import { authOptions } from '@/lib/auth'
 import { db } from '@/lib/firebase'
 import { doc, getDoc, updateDoc, setDoc, serverTimestamp, Timestamp } from 'firebase/firestore'
+
+export const dynamic = 'force-dynamic'
+export const runtime = 'nodejs'
+
+const noStore = { 'Cache-Control': 'no-store' }
 
 export async function POST(request: NextRequest) {
   try {
@@ -145,10 +152,24 @@ export async function POST(request: NextRequest) {
   }
 }
 
+function hasSessionCookie(request: NextRequest): boolean {
+  return request.cookies.getAll().some((cookie) => cookie.name.includes('session-token') && cookie.value)
+}
+
 export async function GET(request: NextRequest) {
   try {
+    if (!hasSessionCookie(request)) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401, headers: noStore })
+    }
+
+    const session = await getServerSession(authOptions)
+    if (!session?.user) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401, headers: noStore })
+    }
+
     const { searchParams } = new URL(request.url)
-    const days = parseInt(searchParams.get('days') || '7')
+    const requested = parseInt(searchParams.get('days') || '7', 10)
+    const days = Number.isFinite(requested) ? Math.min(366, Math.max(1, requested)) : 7
     const startDate = new Date()
     startDate.setDate(startDate.getDate() - days)
 
@@ -175,15 +196,17 @@ export async function GET(request: NextRequest) {
 
     const allUniqueSessions = new Set<string>()
 
-    // Fetch analytics for each day
+    const dateStrs: string[] = []
     for (let i = days - 1; i >= 0; i--) {
       const date = new Date()
       date.setDate(date.getDate() - i)
-      const dateStr = date.toISOString().split('T')[0]
+      dateStrs.push(date.toISOString().split('T')[0])
+    }
 
-      const analyticsRef = doc(db, 'analytics', dateStr)
-      const analyticsSnap = await getDoc(analyticsRef)
+    const snaps = await Promise.all(dateStrs.map((dateStr) => getDoc(doc(db, 'analytics', dateStr))))
 
+    snaps.forEach((analyticsSnap, index) => {
+      const dateStr = dateStrs[index]
       if (analyticsSnap.exists()) {
         const dailyData = analyticsSnap.data()
         
@@ -274,15 +297,15 @@ export async function GET(request: NextRequest) {
           })
         }
       }
-    }
+    })
 
     // Set unique visitors count
     analyticsData.uniqueVisitors = allUniqueSessions.size
     analyticsData.conversionFunnel.visitors = allUniqueSessions.size
 
-    return NextResponse.json(analyticsData)
+    return NextResponse.json(analyticsData, { headers: noStore })
   } catch (error: any) {
     console.error('Analytics GET error:', error)
-    return NextResponse.json({ error: error.message }, { status: 500 })
+    return NextResponse.json({ error: error.message }, { status: 500, headers: noStore })
   }
 }

@@ -15,17 +15,21 @@ export async function GET() {
     '',
     '## Product',
     '- Builderbase: The digital backbone of your build.',
-    '- Made for New Zealand builders by KiwiBuilt.',
+    '- Made for New Zealand builders by Kiwi Built.',
+    '- Built by Corey Brown, a Registered Master Builder in Lower Hutt. Kiwi Built uses BuilderBase on its own residential jobs.',
     '- Contact: office@builderbase.co.nz',
     `- ${EXTRA_USER_ADDON_COPY}.`,
-    '- 14-day free trial. No credit card required.',
+    '- Free Essential trial. Set up within 24 hours. No credit card required.',
+    '- Prices are NZD and exclude GST.',
+    '- Client portal is included on Essential. Xero sync is on Basic and Professional, which are on the roadmap.',
+    '- After cancellation, data is kept for 90 days. Company data can be exported for free at any time.',
     '',
     '## Plans',
     ...PLANS.map((plan) => {
       const status = plan.available
         ? 'Available now.'
-        : 'Coming soon. Not available to purchase yet.'
-      return `- ${plan.name}: ${plan.price}/month (${plan.annualPrice} annually, ${plan.annualSavings}). ${plan.usersLabel}. ${plan.activeProjects} active projects. ${status} ${plan.description} Includes: ${plan.features.join(', ')}.`
+        : 'On the roadmap. Not available to purchase yet.'
+      return `- ${plan.name}: ${plan.price}/month NZD excl. GST (${plan.annualPrice} annually, ${plan.annualSavings}). ${plan.usersLabel}. ${plan.activeProjects} active projects. ${status} ${plan.description} Includes: ${plan.features.join(', ')}.`
     }),
     '',
     '## Pages',
@@ -33,8 +37,10 @@ export async function GET() {
     `- Blog: ${SITE_URL}/blog`,
     `- Pricing: ${SITE_URL}/#pricing`,
     `- Features: ${SITE_URL}/#features`,
+    `- Trust: ${SITE_URL}/trust`,
+    `- About: ${SITE_URL}/about`,
+    `- Privacy: ${SITE_URL}/privacy`,
     `- Sign in: https://app.builderbase.co.nz`,
-    `- Privacy: https://app.builderbase.co.nz/privacy`,
     `- Terms: https://app.builderbase.co.nz/terms`,
     '',
     '## Published articles',

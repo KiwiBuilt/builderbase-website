@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import nodemailer from 'nodemailer'
+import { clientIpFromHeaders, demoFormLimiter, isHoneypotTripped } from '@/lib/form-guard'
 import { deliverLead, escapeHtml, stringField, utmField } from '@/lib/leads'
 
 export async function POST(request: NextRequest) {
@@ -12,6 +13,24 @@ export async function POST(request: NextRequest) {
     body = parsed as Record<string, unknown>
   } catch {
     return NextResponse.json({ error: 'Invalid request' }, { status: 400 })
+  }
+
+  if (isHoneypotTripped(body)) {
+    return NextResponse.json({ success: true }, { status: 200 })
+  }
+
+  const limit = demoFormLimiter.check(clientIpFromHeaders(request.headers))
+  if (!limit.allowed) {
+    return NextResponse.json(
+      { error: 'Too many requests. Please wait and try again.' },
+      {
+        status: 429,
+        headers: {
+          'Retry-After': String(limit.retryAfterSeconds),
+          'Cache-Control': 'no-store',
+        },
+      }
+    )
   }
 
   const name = stringField(body.name, 200)

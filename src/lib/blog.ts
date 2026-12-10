@@ -392,6 +392,7 @@ function keywordList(keywords: string): string[] {
 export function buildPostMetadata(post: BlogPost) {
   const canonical = absoluteUrl(`/blog/${post.slug}`)
   const description = post.metaDescription || post.excerpt || htmlToText(post.content).slice(0, 160)
+  const socialDescription = post.excerpt || description
   const image = post.featuredImage || SITE_OG_IMAGE_URL
   const imageAlt = post.featuredImageAlt || post.title
   const publishedTime = postPublishedIso(post)
@@ -405,7 +406,7 @@ export function buildPostMetadata(post: BlogPost) {
       type: 'article' as const,
       url: canonical,
       title: post.title,
-      description,
+      description: socialDescription,
       siteName: SITE_NAME,
       ...(publishedTime ? { publishedTime } : {}),
       ...(modifiedTime ? { modifiedTime } : {}),
@@ -418,7 +419,7 @@ export function buildPostMetadata(post: BlogPost) {
     twitter: {
       card: 'summary_large_image' as const,
       title: post.title,
-      description,
+      description: socialDescription,
       images: [image],
     },
   }

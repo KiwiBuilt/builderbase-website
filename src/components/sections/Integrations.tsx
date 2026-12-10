@@ -2,7 +2,7 @@ export default function Integrations() {
   const integrations = [
     {
       name: 'Xero',
-      description: 'Sync invoices and financial data seamlessly with Xero accounting software.',
+      description: 'Xero sync is on the Basic and Professional roadmap. Essential does not include it.',
       icon: '📊',
     },
     {

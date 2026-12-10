@@ -4,7 +4,8 @@ import { useState, useEffect } from 'react'
 import { trackEvent } from '@/lib/analytics'
 import { getLeadAttribution } from '@/lib/attribution'
 import { trackGaEvent } from '@/lib/ga'
-import { PLANS, trialPlan } from '@/lib/pricing'
+import HoneypotField from './forms/HoneypotField'
+import { PLANS, PRICE_CURRENCY_LABEL, TRIAL_SETUP_COPY, trialPlan } from '@/lib/pricing'
 
 interface TrialModalProps {
   isOpen: boolean
@@ -84,7 +85,7 @@ export default function TrialModal({ isOpen, onClose, preSelectedPlan }: TrialMo
           </div>
           <h3 className="text-3xl font-bold mb-4 text-gray-900">Thank You!</h3>
           <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-            We&apos;ll contact you within 24 hours to set up your free trial and get you started.
+            We&apos;ll set up your Essential trial within 24 hours. No credit card required.
           </p>
           <button
             onClick={() => {
@@ -121,7 +122,7 @@ export default function TrialModal({ isOpen, onClose, preSelectedPlan }: TrialMo
         <div className="flex justify-between items-start mb-8">
           <div>
             <h3 className="font-bold text-gray-900 mb-2" style={{ fontSize: '32px' }}>Start Your Free Trial</h3>
-            <p className="text-gray-600" style={{ fontSize: '16px' }}>Get started in less than a minute</p>
+            <p className="text-gray-600" style={{ fontSize: '16px' }}>{TRIAL_SETUP_COPY}</p>
           </div>
           <button
             onClick={onClose}
@@ -138,6 +139,7 @@ export default function TrialModal({ isOpen, onClose, preSelectedPlan }: TrialMo
           onSubmit={handleSubmit}
           style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}
         >
+          <HoneypotField />
           <div>
             <label className="block font-semibold text-gray-800 mb-3" style={{ fontSize: '14px' }}>
               Your trial plan
@@ -153,7 +155,7 @@ export default function TrialModal({ isOpen, onClose, preSelectedPlan }: TrialMo
             >
               <div style={{ fontWeight: 600, color: '#111827', fontSize: '16px' }}>{activePlan.name}</div>
               <div style={{ fontSize: '14px', color: '#6B7280', marginTop: '2px' }}>
-                {activePlan.price}/month • {activePlan.usersLabel} • available now
+                {activePlan.price}/month {PRICE_CURRENCY_LABEL} • {activePlan.usersLabel} • available now
               </div>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '12px' }}>
@@ -168,10 +170,10 @@ export default function TrialModal({ isOpen, onClose, preSelectedPlan }: TrialMo
                   }}
                 >
                   <div style={{ fontWeight: 600, color: '#6B7280', fontSize: '16px' }}>
-                    {plan.name} · Coming soon
+                    {plan.name} · On the roadmap
                   </div>
                   <div style={{ fontSize: '14px', color: '#6B7280', marginTop: '2px' }}>
-                    {plan.price}/month • {plan.usersLabel} • not available to purchase yet
+                    {plan.price}/month {PRICE_CURRENCY_LABEL} • {plan.usersLabel} • not available to purchase yet
                   </div>
                 </div>
               ))}
@@ -381,7 +383,7 @@ export default function TrialModal({ isOpen, onClose, preSelectedPlan }: TrialMo
           </button>
 
           <p className="text-gray-500 text-center" style={{ fontSize: '14px', marginTop: '8px' }}>
-            No credit card required • 14-day trial with full access
+            No credit card required. Full Essential features.
           </p>
         </form>
       </div>

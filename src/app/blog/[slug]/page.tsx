@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import SiteFrame from '@/components/blog/SiteFrame'
 import BlogComments from '@/components/blog/BlogComments'
 import BlogPostArticle from '@/components/blog/BlogPostArticle'
+import BlogPostCta from '@/components/blog/BlogPostCta'
 import BlogViewTracker from '@/components/blog/BlogViewTracker'
 import { getPublishedPostBySlug, listApprovedComments, listPublishedPosts } from '@/lib/blog-public'
 import {
@@ -76,6 +77,9 @@ export default async function BlogPostPage({ params }: Props) {
         bodyHtml={body.html}
         headings={body.headings}
       />
+      <div className="blog-reading-column blog-post-cta-wrap">
+        <BlogPostCta />
+      </div>
       <BlogComments blogId={post.id} initialComments={comments} />
       {schema.map((entry) => (
         <script

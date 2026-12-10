@@ -73,6 +73,7 @@ export default function Footer() {
                 <li><Link href="/#features" className="hover:text-yellow-500 transition-colors">Features</Link></li>
                 <li><Link href="/#pricing" className="hover:text-yellow-500 transition-colors">Pricing</Link></li>
                 <li><Link href="/blog" className="hover:text-yellow-500 transition-colors">Blog</Link></li>
+                <li><Link href="/about" className="hover:text-yellow-500 transition-colors">About</Link></li>
               </ul>
             </div>
 
@@ -80,7 +81,8 @@ export default function Footer() {
             <div>
               <h4 className="text-white font-semibold mb-4">Legal</h4>
               <ul className="space-y-2 text-sm">
-                <li><a href="https://app.builderbase.co.nz/privacy" target="_blank" rel="noopener noreferrer" className="hover:text-yellow-500 transition-colors">Privacy Policy</a></li>
+                <li><Link href="/trust" className="hover:text-yellow-500 transition-colors">Trust & security</Link></li>
+                <li><Link href="/privacy" className="hover:text-yellow-500 transition-colors">Privacy Policy</Link></li>
                 <li><a href="https://app.builderbase.co.nz/terms" target="_blank" rel="noopener noreferrer" className="hover:text-yellow-500 transition-colors">Terms of Service</a></li>
                 <li><a href="mailto:office@builderbase.co.nz" className="hover:text-yellow-500 transition-colors">Contact</a></li>
               </ul>
@@ -93,7 +95,7 @@ export default function Footer() {
                 &copy; {currentYear} BUILDER BASE. All rights reserved.
               </p>
               <p className="text-sm text-gray-400">
-                Made for New Zealand builders by <a href="https://www.kiwi-built.nz" target="_blank" rel="noopener noreferrer" className="text-yellow-500 hover:text-yellow-400 transition-colors font-semibold">KiwiBuilt</a>
+                Made for New Zealand builders by <a href="https://www.kiwi-built.nz" target="_blank" rel="noopener noreferrer" className="text-yellow-500 hover:text-yellow-400 transition-colors font-semibold">Kiwi Built</a>
               </p>
             </div>
           </div>

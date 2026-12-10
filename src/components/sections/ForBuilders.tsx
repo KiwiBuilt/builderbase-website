@@ -14,8 +14,8 @@ export default function ForBuilders() {
     },
     {
       category: 'For Profitability',
-      title: 'Cut Admin Time in Half',
-      description: 'Automate invoicing, quotes, and reporting. Spend more time building and less time on paperwork that doesn\'t make you money.',
+      title: 'Cut out the double-handling',
+      description: 'Built to cut out double-handling across timesheets, job costing, and client updates, so the same job is not typed into three places.',
     },
     {
       category: 'For Cash Flow',
@@ -45,7 +45,7 @@ export default function ForBuilders() {
         <div className="text-center mb-12 md:mb-16">
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 text-gray-900 px-4">Built for How NZ Builders Actually Work</h2>
           <p className="text-base sm:text-lg md:text-xl text-gray-600 leading-relaxed" style={{ maxWidth: '48rem', margin: '0 auto', textAlign: 'center', paddingLeft: '16px', paddingRight: '16px' }}>
-            Offline-capable, multi-site ready, and designed for tight margins. Not some imported system that doesn't get it.
+            Mobile-friendly for crew on site, ready across more than one job, and designed for tight margins. Not an imported system that misses how New Zealand builders work.
           </p>
         </div>
 
@@ -76,10 +76,10 @@ export default function ForBuilders() {
             Ready to streamline your business?
           </h3>
           <p className="text-base md:text-lg text-gray-300 mb-6 md:mb-8" style={{ maxWidth: '48rem', margin: '0 auto 1.5rem auto', textAlign: 'center', paddingLeft: '16px', paddingRight: '16px' }}>
-            See if it's the right fit for your build business—no credit card required
+            Full Essential features, set up within 24 hours. No credit card required.
           </p>
           <button onClick={() => setModalOpen(true)} className="px-6 md:px-8 py-3 md:py-4 rounded-lg font-semibold hover:opacity-90 transition-opacity text-base" style={{ backgroundColor: '#EAB308', color: '#111827' }}>
-            Start Your Free 14-Day Trial
+            Request your free trial
           </button>
         </div>
       </div>

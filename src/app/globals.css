@@ -1298,3 +1298,474 @@ html:has(.blog-article) {
     width: 100%;
   }
 }
+
+/*
+  End-of-post trial card. Unlayered, after the global reset, so padding holds.
+*/
+.blog-post-cta-wrap {
+  padding-bottom: 0.5rem;
+}
+
+.blog-post-cta {
+  margin-top: 2.5rem;
+  padding: 1.75rem 1.5rem;
+  border-radius: 1rem;
+  background:
+    radial-gradient(circle at 92% 0%, rgb(45 212 191 / 0.28), transparent 36%),
+    linear-gradient(145deg, #16365a 0%, #0f2744 58%, #134e4a 100%);
+  color: #fff;
+  box-shadow: 0 16px 40px rgb(15 39 68 / 0.16);
+}
+
+.blog-post-cta-kicker {
+  margin: 0;
+  color: #fde68a;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.blog-post-cta h2 {
+  margin: 0.7rem 0 0;
+  color: #fff;
+  font-size: 1.7rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.blog-post-cta p {
+  margin: 0.75rem 0 0;
+  max-width: 38rem;
+  color: #e2e8f0;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.blog-post-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1.25rem;
+  margin-top: 1.35rem;
+}
+
+.blog-post-cta-primary {
+  margin: 0;
+  padding: 0.9rem 1.3rem;
+  border: 0;
+  border-radius: 0.7rem;
+  background: #eab308;
+  color: #111827;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.blog-post-cta-primary:hover {
+  background: #fdd835;
+}
+
+.blog-post-cta-secondary {
+  color: #99f6e4;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.blog-post-cta-secondary:hover {
+  color: #fff;
+}
+
+.blog-post-cta-primary:focus-visible,
+.blog-post-cta-secondary:focus-visible {
+  outline: 2px solid #eab308;
+  outline-offset: 3px;
+}
+
+/*
+  /trust, /about, and /privacy. The hero cancels .site-main's header clearance
+  and puts the space back as padding, the same way /blog does.
+*/
+.info-page-hero {
+  margin-top: calc(var(--site-header-clearance) * -1);
+  padding-top: calc(var(--site-header-clearance) + 2.75rem);
+  padding-bottom: 3rem;
+  background:
+    radial-gradient(circle at 86% 12%, rgb(45 212 191 / 0.28), transparent 34%),
+    linear-gradient(155deg, #16365a 0%, #0f2744 55%, #115e59 100%);
+  color: #fff;
+}
+
+.info-page-crumb {
+  margin: 0 0 1.15rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #cbd5e1;
+}
+
+.info-page-crumb a {
+  color: #99f6e4;
+  text-decoration: none;
+}
+
+.info-page-crumb a:hover {
+  color: #fff;
+}
+
+.info-page-kicker {
+  margin: 0;
+  color: #fde68a;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.info-page-title {
+  margin: 0.7rem 0 0;
+  max-width: 18ch;
+  color: #fff;
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.info-page-rule {
+  width: 3.25rem;
+  height: 0.25rem;
+  margin: 1.15rem 0 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #eab308 0%, #14b8a6 100%);
+}
+
+.info-page-lede {
+  margin: 1.1rem 0 0;
+  max-width: 40rem;
+  color: #e2e8f0;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.info-page-main {
+  padding-top: 2.75rem;
+  padding-bottom: 4.5rem;
+  background: #fff;
+}
+
+.info-page-body {
+  max-width: 46rem;
+}
+
+.info-page-body h2,
+.info-page-body h3 {
+  color: #0f2744;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.info-page-body h2 {
+  margin: 2.25rem 0 0.75rem;
+  font-size: 1.55rem;
+}
+
+.info-page-body h3 {
+  margin: 1.35rem 0 0.55rem;
+  font-size: 1.15rem;
+}
+
+.info-page-body h2:first-child,
+.info-page-body h3:first-child {
+  margin-top: 0;
+}
+
+.info-page-body p,
+.info-callout p {
+  margin: 0 0 1rem;
+  color: #334155;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.info-page-body ul {
+  margin: 0 0 1rem;
+  padding-left: 1.35rem;
+  color: #334155;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  list-style: disc;
+}
+
+.info-page-body li + li {
+  margin-top: 0.45rem;
+}
+
+.info-page-body a {
+  color: #0f766e;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.info-page-body a:hover {
+  color: #0f2744;
+}
+
+.info-page-body a:focus-visible,
+.info-page-crumb a:focus-visible {
+  outline: 2px solid #eab308;
+  outline-offset: 3px;
+}
+
+.info-callout {
+  margin: 0 0 0.5rem;
+  padding: 1.25rem 1.35rem;
+  border: 1px solid #fde68a;
+  border-left: 4px solid #eab308;
+  border-radius: 0.9rem;
+  background: #fffbeb;
+}
+
+.info-callout strong {
+  color: #0f2744;
+}
+
+.info-callout p:last-child {
+  margin-bottom: 0;
+}
+
+@media (min-width: 800px) {
+  .info-page-title {
+    font-size: 3.35rem;
+  }
+}
+
+/*
+  Pricing. Unlayered so the section padding survives the global reset.
+*/
+.pricing-section {
+  padding-top: 4.5rem;
+  padding-bottom: 4.5rem;
+  background: #f8fafc;
+}
+
+.pricing-founding {
+  max-width: 44rem;
+  margin: 0 auto 2rem;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid #fde68a;
+  border-left: 4px solid #eab308;
+  border-radius: 1rem;
+  background: #fffbeb;
+  text-align: center;
+}
+
+.pricing-founding-kicker {
+  margin: 0 0 0.4rem;
+  color: #92400e;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pricing-founding-body {
+  margin: 0;
+  color: #334155;
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+.pricing-active-list {
+  display: grid;
+  grid-template-columns: minmax(0, 42rem);
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.pricing-active-card,
+.pricing-roadmap-card {
+  padding: 1.75rem 1.5rem 1.5rem;
+  border-radius: 1rem;
+  background: #fff;
+}
+
+.pricing-active-card {
+  border: 2px solid #eab308;
+  box-shadow: 0 16px 36px rgb(15 39 68 / 0.08);
+}
+
+.pricing-active-badge,
+.pricing-roadmap-badge {
+  display: inline-block;
+  margin: 0 0 0.85rem;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pricing-active-badge {
+  background: #eab308;
+  color: #111827;
+}
+
+.pricing-plan-name {
+  margin: 0;
+  color: #0f2744;
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.pricing-plan-description {
+  margin: 0.55rem 0 1.15rem;
+  color: #475569;
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+.pricing-trial-button {
+  display: block;
+  width: 100%;
+  margin-top: 1.35rem;
+  padding: 0.9rem 1.2rem;
+  border: 0;
+  border-radius: 0.7rem;
+  background: #eab308;
+  color: #111827;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.pricing-trial-button:hover {
+  background: #fdd835;
+}
+
+.pricing-trial-button:focus-visible {
+  outline: 2px solid #0f2744;
+  outline-offset: 3px;
+}
+
+.pricing-trial-note {
+  margin: 0.75rem 0 0;
+  color: #64748b;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.pricing-roadmap {
+  margin-top: 3rem;
+}
+
+.pricing-roadmap-title {
+  margin: 0;
+  color: #0f2744;
+  font-size: 1.7rem;
+  font-weight: 800;
+}
+
+.pricing-roadmap-intro {
+  max-width: 42rem;
+  margin: 0.6rem 0 1.25rem;
+  color: #475569;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.pricing-roadmap-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.pricing-roadmap-card {
+  border: 1px solid #dbe4ee;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
+}
+
+.pricing-roadmap-badge {
+  background: #0f2744;
+  color: #fde68a;
+}
+
+.pricing-roadmap-status {
+  margin: 1.25rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid #e2e8f0;
+  color: #0f766e;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.pricing-faq {
+  margin-top: 3.5rem;
+  padding: 2rem 1.5rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  background: #fff;
+}
+
+.pricing-faq-title {
+  margin: 0 0 1.5rem;
+  color: #0f2744;
+  font-size: 1.7rem;
+  font-weight: 800;
+}
+
+.pricing-faq-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.35rem 2rem;
+}
+
+.pricing-faq-question {
+  margin: 0 0 0.4rem;
+  color: #0f2744;
+  font-size: 1.02rem;
+  font-weight: 800;
+}
+
+.pricing-faq-answer {
+  margin: 0;
+  color: #475569;
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+@media (min-width: 800px) {
+  .pricing-roadmap-grid,
+  .pricing-faq-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pricing-faq {
+    padding: 2.5rem;
+  }
+}
+
+.form-honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+footer ul li + li {
+  margin-top: 0.5rem;
+}
+
+.site-mobile-nav {
+  padding-top: 0.25rem;
+  padding-bottom: 1rem;
+}

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { sanitizeBlogHtml } from './blog-content.ts'
+import { renderArticleBody, sanitizeBlogHtml } from './blog-content.ts'
+import { markdownToHtml, shouldShowToc, withHeadingAnchors } from './blog-markdown.ts'
 import {
   BLOG_CATEGORIES,
   buildBlogPosting,
@@ -40,6 +41,7 @@ const sample = {
   faqs: [{ question: 'Who fills it in?', answer: 'The site supervisor, every working day.' }],
   slugLocked: true,
   views: 3,
+  showToc: true,
 }
 
 describe('blog dates', () => {
@@ -152,6 +154,60 @@ describe('blog editor fields', () => {
     assert.match(clean, /<p>Hi<\/p>/)
     assert.doesNotMatch(clean, /script|onerror|onclick|javascript/i)
     assert.equal(htmlToText('<p></p>'), '')
+  })
+
+  it('keeps figure size, alignment, caption, and text size, and still strips scripts', () => {
+    const clean = sanitizeBlogHtml(
+      '<figure class="blog-figure align-left evil" style="width:50%;position:fixed;background:url(javascript:alert(1))" data-align="left" data-width="50%"><img src="https://example.com/a.png" alt="Site diary" onerror="alert(1)"><figcaption>On site</figcaption></figure><span class="blog-text-lg bad">Big</span><s>nope</s>'
+    )
+    assert.match(clean, /blog-figure/)
+    assert.match(clean, /align-left/)
+    assert.match(clean, /data-width="50%"/)
+    assert.match(clean, /width:\s*50%/)
+    assert.match(clean, /<figcaption>On site<\/figcaption>/)
+    assert.match(clean, /blog-text-lg/)
+    assert.match(clean, /<s>nope<\/s>/)
+    assert.doesNotMatch(clean, /evil|bad|position|background|onerror|javascript/i)
+  })
+
+  it('turns markdown into html without a second h1 and anchors duplicate headings', () => {
+    const html = markdownToHtml('# Diary\n\n## Start\n\nA **bold** word and *note*.\n\n- one\n- two\n\n> quoted\n\n![Plan](https://example.com/plan.png)\n\n[site](https://example.com)')
+    assert.doesNotMatch(html, /<h1/i)
+    assert.match(html, /<h2>Diary<\/h2>/)
+    assert.match(html, /<h2>Start<\/h2>/)
+    assert.match(html, /<strong>bold<\/strong>/)
+    assert.match(html, /<em>note<\/em>/)
+    assert.match(html, /<ul><li>one<\/li><li>two<\/li><\/ul>/)
+    assert.match(html, /<blockquote>/)
+    assert.match(html, /alt="Plan"/)
+    assert.match(html, /href="https:\/\/example.com"/)
+    const rendered = renderArticleBody('## Intro\n\n### Intro\n\n## Later')
+    assert.equal(rendered.headings.map((heading) => heading.id).join(','), 'intro,intro-2,later')
+    assert.match(rendered.html, /id="intro"/)
+    assert.match(rendered.html, /id="intro-2"/)
+    assert.doesNotMatch(rendered.html, /<h1/i)
+    const attacked = renderArticleBody('Hello <script>alert(1)</script>')
+    assert.doesNotMatch(attacked.html, /script/i)
+    assert.equal(shouldShowToc(true, rendered.headings), true)
+    assert.equal(shouldShowToc(true, rendered.headings.slice(0, 1)), false)
+    assert.equal(shouldShowToc(false, rendered.headings), false)
+    const htmlPost = renderArticleBody('<p>Keep **stars**</p><h4>Not in the index</h4><h2>Only</h2>')
+    assert.match(htmlPost.html, /<p>Keep \*\*stars\*\*<\/p>/)
+    assert.equal(htmlPost.headings.length, 1)
+    assert.equal(withHeadingAnchors('<h2>Intro</h2><h2>Intro</h2>').headings[1].id, 'intro-2')
+  })
+
+  it('defaults the section index on unless showToc is explicitly false', () => {
+    const omitted = validateBlogWrite({ title: 'Hello', slug: 'hello', content: '<p>Body</p>' }, false)
+    assert.equal(omitted.ok, true)
+    if (omitted.ok) assert.equal(omitted.value.showToc, true)
+    const hidden = validateBlogWrite({ title: 'Hello', slug: 'hello', content: '<p>Body</p>', showToc: false }, false)
+    assert.equal(hidden.ok, true)
+    if (hidden.ok) assert.equal(hidden.value.showToc, false)
+    const missing = serializeBlogPost('abc', { title: 'Hello', slug: 'hello' })
+    assert.equal(missing?.showToc, true)
+    const explicit = serializeBlogPost('abc', { title: 'Hello', slug: 'hello', showToc: false })
+    assert.equal(explicit?.showToc, false)
   })
 })
 

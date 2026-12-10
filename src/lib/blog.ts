@@ -36,6 +36,7 @@ export type BlogPost = {
   faqs: BlogFaq[]
   slugLocked: boolean
   views: number
+  showToc: boolean
 }
 
 export type BlogWriteInput = {
@@ -52,6 +53,7 @@ export type BlogWriteInput = {
   featuredImageAlt: string
   faqs: BlogFaq[]
   published: boolean
+  showToc: boolean
 }
 
 export type PublicComment = {
@@ -302,6 +304,7 @@ export function validateBlogWrite(
       featuredImageAlt,
       faqs,
       published: publishing,
+      showToc: record.showToc !== false,
     },
   }
 }
@@ -338,6 +341,7 @@ export function serializeBlogPost(id: string, data: Record<string, unknown>): Bl
     faqs: faqs === 'invalid' ? [] : faqs,
     slugLocked: data.slugLocked === true || published,
     views: typeof data.views === 'number' && Number.isFinite(data.views) ? data.views : 0,
+    showToc: data.showToc !== false,
   }
 }
 

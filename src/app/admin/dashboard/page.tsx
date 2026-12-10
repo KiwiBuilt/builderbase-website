@@ -391,6 +391,17 @@ export default function AdminDashboard() {
                         <td style={{ padding: '16px', textAlign: 'center' }}>
                           <div style={{ display: 'flex', justifyContent: 'center', gap: '16px' }}>
                             <Link
+                              href={`/admin/blog/${blog.id}/preview`}
+                              style={{
+                                color: '#A16207',
+                                textDecoration: 'none',
+                                fontSize: '14px',
+                                fontWeight: '600',
+                              }}
+                            >
+                              View
+                            </Link>
+                            <Link
                               href={`/admin/blog/${blog.id}`}
                               style={{
                                 color: '#3B82F6',

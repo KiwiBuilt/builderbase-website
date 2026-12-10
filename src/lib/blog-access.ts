@@ -136,6 +136,7 @@ type MergeSource = {
   featuredImage: string
   featuredImageAlt: string
   faqs: BlogFaq[]
+  showToc?: boolean
 }
 
 export function mergeBlogWriteBody(existing: MergeSource, patch: unknown): Record<string, unknown> {
@@ -155,6 +156,7 @@ export function mergeBlogWriteBody(existing: MergeSource, patch: unknown): Recor
     featuredImage: pick('featuredImage', existing.featuredImage),
     featuredImageAlt: pick('featuredImageAlt', existing.featuredImageAlt),
     faqs: pick('faqs', existing.faqs),
+    showToc: pick('showToc', existing.showToc !== false),
   }
   if (Object.prototype.hasOwnProperty.call(record, 'published')) merged.published = record.published
   if (Object.prototype.hasOwnProperty.call(record, 'status')) merged.status = record.status

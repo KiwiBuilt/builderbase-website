@@ -112,6 +112,7 @@ export async function savePost(args: {
     featuredImage: value.featuredImage,
     featuredImageAlt: value.featuredImageAlt,
     faqs: value.faqs,
+    showToc: value.showToc,
     published: value.published,
     status: value.published ? 'published' : 'draft',
     slugLocked,

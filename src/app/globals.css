@@ -6,8 +6,23 @@
   --color-builder-accent: #FDD835;
   --color-builder-dark: #1a1a1a;
   --color-builder-light: #f5f5f5;
+  /* Fixed header is 4rem, then 5rem from the md breakpoint. Leave a gap under it. */
+  --site-header-clearance: 6rem;
 }
 
+@media (min-width: 768px) {
+  :root {
+    --site-header-clearance: 7.25rem;
+  }
+}
+
+/*
+  Tailwind v4 keeps utilities in @layer utilities. This unlayered reset beats
+  mx-auto, px-*, py-*, pt-*, mt-*, mb-*, and space-y-*, so those classes do not
+  create margin or padding. The marketing pages already space themselves with
+  .container-custom and inline styles. Blog article layout is the class rules
+  further down this file: they come later and use class selectors, so they win.
+*/
 * {
   margin: 0;
   padding: 0;
@@ -155,61 +170,327 @@ html:has(.blog-article) {
   scroll-behavior: smooth;
 }
 
+/* Clears the fixed site header on /blog, the article, admin preview, and the editor View modal. */
+.site-main {
+  padding-top: var(--site-header-clearance);
+}
+
+.blog-reading-column {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 56rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .blog-reading-column {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.blog-preview-banner {
+  background: #fef9c3;
+  border-bottom: 1px solid #facc15;
+}
+
+.blog-preview-banner-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
+}
+
+.blog-preview-banner-message {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #713f12;
+}
+
+.blog-preview-banner-action {
+  flex: none;
+  margin: 0;
+  padding: 0.5rem 0.85rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: #111827;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.blog-preview-banner-action:hover {
+  background: #1f2937;
+}
+
+.blog-article {
+  background: #fff;
+}
+
+.blog-article-hero {
+  display: block;
+  width: 100%;
+  height: 18rem;
+  object-fit: cover;
+}
+
+@media (min-width: 768px) {
+  .blog-article-hero {
+    height: 26.25rem;
+  }
+}
+
+.blog-article-wrap {
+  padding-top: 2.75rem;
+  padding-bottom: 3.75rem;
+}
+
+.blog-article-crumb {
+  margin: 0 0 1.5rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #6b7280;
+  overflow-wrap: anywhere;
+}
+
+.blog-article-crumb a {
+  color: #6b7280;
+  text-decoration: none;
+}
+
+.blog-article-crumb a:hover {
+  color: #111827;
+  text-decoration: underline;
+}
+
+.blog-article-category {
+  display: inline-block;
+  margin: 0 0 0.9rem;
+  padding: 0.28rem 0.75rem;
+  border-radius: 9999px;
+  background: #fef9c3;
+  color: #713f12;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.blog-article-title {
+  margin: 0;
+  font-size: 2.35rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #111827;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
+  .blog-article-title {
+    font-size: 2.75rem;
+  }
+}
+
+.blog-article-excerpt {
+  margin: 1.5rem 0 0;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: #4b5563;
+}
+
+.blog-article-byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.55rem;
+  margin: 1.5rem 0 0;
+  padding: 0.9rem 0;
+  border-top: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #6b7280;
+}
+
+.blog-article-author {
+  color: #111827;
+  font-weight: 600;
+}
+
+.blog-toc {
+  margin: 2rem 0;
+  padding: 1.25rem;
+  border: 1px solid #fde68a;
+  border-radius: 0.85rem;
+  background: #fefce8;
+}
+
+@media (min-width: 640px) {
+  .blog-toc {
+    padding: 1.5rem;
+  }
+}
+
+.blog-toc-label {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #713f12;
+}
+
+.blog-toc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin: 0.95rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.blog-toc-list a {
+  color: #1f2937;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.blog-toc-list a:hover {
+  color: #854d0e;
+  text-decoration: underline;
+}
+
+.blog-toc-list a:focus-visible {
+  outline: 2px solid #EAB308;
+  outline-offset: 3px;
+}
+
+.blog-toc-sub {
+  padding-left: 1.15rem;
+}
+
+.blog-content {
+  margin-top: 2rem;
+  color: #1f2937;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
 .blog-content h2,
 .blog-content h3,
 .blog-content h4,
 .ProseMirror h2,
 .ProseMirror h3,
 .ProseMirror h4 {
-  scroll-margin-top: 6rem;
+  scroll-margin-top: calc(var(--site-header-clearance) + 0.75rem);
 }
 
 .blog-content h2,
 .ProseMirror h2 {
-  font-size: 1.5rem;
+  font-size: 1.65rem;
   font-weight: 700;
+  line-height: 1.25;
   color: #111827;
-  margin: 1.75rem 0 0.75rem;
+  margin: 2.5rem 0 1rem;
 }
 
 .blog-content h3,
 .ProseMirror h3 {
-  font-size: 1.25rem;
+  font-size: 1.3rem;
   font-weight: 650;
+  line-height: 1.35;
   color: #111827;
-  margin: 1.4rem 0 0.5rem;
+  margin: 1.75rem 0 0.75rem;
 }
 
 .blog-content h4,
 .ProseMirror h4 {
-  font-size: 1.05rem;
+  font-size: 1.1rem;
   font-weight: 650;
+  line-height: 1.4;
   color: #111827;
-  margin: 1.2rem 0 0.4rem;
+  margin: 1.5rem 0 0.65rem;
 }
 
 .blog-content p,
-.blog-content ul,
-.blog-content ol,
-.blog-content blockquote,
-.ProseMirror p,
-.ProseMirror ul,
-.ProseMirror ol,
-.ProseMirror blockquote {
-  margin: 0 0 1rem;
+.ProseMirror p {
+  margin: 0 0 1.25rem;
+  line-height: 1.7;
 }
 
 .blog-content ul,
 .blog-content ol,
 .ProseMirror ul,
 .ProseMirror ol {
-  padding-left: 1.25rem;
+  margin: 1.25rem 0;
+  padding-left: 1.5rem;
+}
+
+.blog-content ul,
+.ProseMirror ul {
+  list-style: disc;
+}
+
+.blog-content ol,
+.ProseMirror ol {
+  list-style: decimal;
+}
+
+.blog-content ul > li + li,
+.blog-content ol > li + li,
+.ProseMirror ul > li + li,
+.ProseMirror ol > li + li {
+  margin-top: 0.625rem;
+}
+
+.blog-content li,
+.ProseMirror li {
+  line-height: 1.7;
+  padding-left: 0.2rem;
+}
+
+.blog-content li > p,
+.ProseMirror li > p {
+  margin: 0;
+}
+
+.blog-content li > p + p,
+.ProseMirror li > p + p {
+  margin-top: 0.5rem;
+}
+
+.blog-content ul ul,
+.blog-content ol ol,
+.blog-content ul ol,
+.blog-content ol ul,
+.ProseMirror ul ul,
+.ProseMirror ol ol,
+.ProseMirror ul ol,
+.ProseMirror ol ul {
+  margin: 0.5rem 0;
 }
 
 .blog-content a,
 .ProseMirror a {
   color: #a16207;
   text-decoration: underline;
+}
+
+.blog-content a:hover,
+.ProseMirror a:hover {
+  color: #854d0e;
 }
 
 .blog-content img,
@@ -220,14 +501,184 @@ html:has(.blog-article) {
 }
 
 .blog-content img {
-  margin: 1rem 0;
+  margin: 2rem 0;
 }
 
 .blog-content blockquote,
 .ProseMirror blockquote {
+  margin: 1.5rem 0;
+  padding: 0.95rem 1.2rem;
   border-left: 4px solid #EAB308;
-  padding-left: 1rem;
+  border-radius: 0 0.65rem 0.65rem 0;
+  background: #fffbeb;
+  color: #374151;
+}
+
+.blog-content blockquote p,
+.ProseMirror blockquote p {
+  margin: 0;
+  color: inherit;
+}
+
+.blog-content blockquote p + p,
+.ProseMirror blockquote p + p {
+  margin-top: 0.75rem;
+}
+
+.blog-content hr,
+.ProseMirror hr {
+  margin: 2rem 0;
+  border: 0;
+  border-top: 1px solid #e5e7eb;
+}
+
+.blog-content pre,
+.ProseMirror pre {
+  margin: 1.5rem 0;
+  padding: 1rem 1.15rem;
+  overflow-x: auto;
+  background: #f8fafc;
+  border-radius: 0.5rem;
+  line-height: 1.6;
+}
+
+.blog-content code,
+.ProseMirror code {
+  font-size: 0.92em;
+}
+
+.blog-faq {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.blog-faq > h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #111827;
+}
+
+.blog-faq-item {
+  margin-top: 1.5rem;
+}
+
+.blog-faq-item h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 650;
+  line-height: 1.4;
+  color: #111827;
+}
+
+.blog-faq-item p {
+  margin: 0.55rem 0 0;
+  line-height: 1.7;
+  color: #374151;
+}
+
+.blog-comments {
+  padding-bottom: 4rem;
+}
+
+.blog-comments > h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #111827;
+}
+
+.blog-comment-form {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(17 24 39 / 0.06);
+}
+
+.blog-comment-form h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.blog-comment-status {
+  margin-top: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.blog-comments label {
+  display: block;
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.blog-comments input,
+.blog-comments textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.375rem;
+  background: #fff;
+  color: #111827;
+  font: inherit;
+}
+
+.blog-comments textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+.blog-comments button[type='submit'] {
+  margin-top: 1rem;
+  padding: 0.75rem 1.25rem;
+  border: 0;
+  border-radius: 0.375rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.blog-comments button[type='submit']:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.blog-comment-list {
+  margin-top: 1.5rem;
+}
+
+.blog-comment-list > p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
   color: #4b5563;
+}
+
+.blog-comment-card {
+  margin-bottom: 1rem;
+  padding: 1.25rem;
+  border-radius: 0.5rem;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(17 24 39 / 0.06);
+}
+
+.blog-comment-card p {
+  margin: 0;
+}
+
+.blog-comment-card p + p {
+  margin-top: 0.35rem;
 }
 
 .blog-content .blog-text-sm,
@@ -250,7 +701,7 @@ html:has(.blog-article) {
 .blog-content figure.blog-figure,
 .ProseMirror figure.blog-figure {
   max-width: 100%;
-  margin: 1.25rem 0;
+  margin: 2rem 0;
 }
 
 .blog-content figure.align-left,
@@ -276,11 +727,25 @@ html:has(.blog-article) {
 
 .blog-content figcaption,
 .ProseMirror figcaption {
-  margin-top: 0.4rem;
+  margin-top: 0.55rem;
   font-size: 0.875rem;
   line-height: 1.45;
   color: #4b5563;
   text-align: center;
+}
+
+.blog-content > h2:first-child,
+.blog-content > h3:first-child,
+.blog-content > h4:first-child,
+.blog-content > p:first-child,
+.blog-content > ul:first-child,
+.blog-content > ol:first-child,
+.blog-content > blockquote:first-child,
+.blog-content > figure:first-child,
+.blog-content > img:first-child,
+.blog-content > pre:first-child,
+.blog-content > hr:first-child {
+  margin-top: 0;
 }
 
 .blog-editor-shell {

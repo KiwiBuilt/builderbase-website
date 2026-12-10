@@ -2,8 +2,9 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import SiteFrame from '@/components/blog/SiteFrame'
 import BlogBrowser from '@/components/blog/BlogBrowser'
+import BlogIndexCta from '@/components/blog/BlogIndexCta'
 import { listPublishedPosts } from '@/lib/blog-public'
-import { buildBlogIndexSchema, buildBreadcrumbList, formatNzDate, jsonLd, postPublishedIso } from '@/lib/blog'
+import { buildBlogIndexSchema, buildBreadcrumbList, formatNzDate, jsonLd, postPublishedIso, readingMinutes } from '@/lib/blog'
 import { SITE_NAME, SITE_OG_IMAGE_URL, SITE_URL } from '@/lib/site'
 
 export const revalidate = 3600
@@ -42,6 +43,7 @@ export default async function BlogPage() {
     featuredImageAlt: post.featuredImageAlt || post.title,
     publishedLabel: formatNzDate(postPublishedIso(post)),
     publishedIso: postPublishedIso(post),
+    readMinutes: readingMinutes(post.content),
   }))
   const schema = [buildBlogIndexSchema(posts), buildBreadcrumbList([
     { name: 'Home', path: '/' },
@@ -50,19 +52,23 @@ export default async function BlogPage() {
 
   return (
     <SiteFrame>
-      <div className="border-b border-gray-200 bg-white">
-        <div className="container-custom py-12">
-          <nav className="mb-4 text-sm text-gray-500">
-            <Link href="/" className="hover:text-gray-900">Home</Link>
+      <header className="blog-index-hero">
+        <div className="container-custom">
+          <nav className="blog-index-crumb" aria-label="Breadcrumb">
+            <Link href="/">Home</Link>
             <span> / </span>
             <span>Blog</span>
           </nav>
-          <h1 className="text-4xl font-bold text-gray-900">Blog</h1>
-          <p className="mt-2 text-lg text-gray-600">{description}</p>
+          <h1 className="blog-index-title">Blog</h1>
+          <div className="blog-index-rule" aria-hidden="true" />
+          <p className="blog-index-subtitle">{description}</p>
         </div>
-      </div>
-      <div className="container-custom py-12">
-        <BlogBrowser posts={cards} />
+      </header>
+      <div className="blog-index-main">
+        <div className="container-custom">
+          <BlogBrowser posts={cards} />
+          <BlogIndexCta />
+        </div>
       </div>
       {schema.map((entry) => (
         <script key={entry['@type'] as string} type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(entry) }} />

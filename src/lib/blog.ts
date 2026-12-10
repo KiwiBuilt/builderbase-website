@@ -98,6 +98,14 @@ export function htmlToText(html: string): string {
     .trim()
 }
 
+const READING_WORDS_PER_MINUTE = 220
+
+export function readingMinutes(html: string): number | null {
+  const words = htmlToText(html).split(/\s+/).filter(Boolean).length
+  if (words === 0) return null
+  return Math.max(1, Math.round(words / READING_WORDS_PER_MINUTE))
+}
+
 export function toIsoDateTime(value: unknown): string | null {
   if (value == null || value === '') return null
   if (value instanceof Date) {

@@ -1,7 +1,8 @@
 import { NextAuthOptions, DefaultSession, DefaultUser } from 'next-auth'
 import CredentialsProvider from 'next-auth/providers/credentials'
-import { auth } from './firebase'
 import { signInWithEmailAndPassword } from 'firebase/auth'
+import { adminSignInBlock, isAllowedAdminEmail } from './blog-access'
+import { auth } from './firebase'
 
 // Extend next-auth types to include id
 declare module 'next-auth' {
@@ -36,6 +37,9 @@ export const authOptions: NextAuthOptions = {
         if (!credentials?.email || !credentials?.password) {
           throw new Error('Invalid credentials')
         }
+
+        const blocked = adminSignInBlock(credentials.email)
+        if (blocked) throw new Error(blocked)
 
         try {
           const userCredential = await signInWithEmailAndPassword(
@@ -73,12 +77,18 @@ export const authOptions: NextAuthOptions = {
     async jwt({ token, user }) {
       if (user) {
         token.id = user.id
+        token.email = user.email
       }
       return token
     },
     async session({ session, token }) {
+      const email = typeof token.email === 'string' ? token.email : session.user?.email
+      if (!isAllowedAdminEmail(email)) {
+        return { expires: session.expires }
+      }
       if (session.user) {
         session.user.id = token.id as string
+        session.user.email = email ?? session.user.email ?? null
       }
       return session
     },

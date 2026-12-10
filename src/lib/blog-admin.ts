@@ -1,6 +1,7 @@
 import { FieldValue } from 'firebase-admin/firestore'
 import { FirebaseAdminConfigError, getAdminFirestore } from './firebase-admin.ts'
 import { sanitizeBlogHtml } from './blog-content.ts'
+import { draftKeyDecision } from './blog-access.ts'
 import {
   htmlToText,
   serializeBlogPost,
@@ -48,15 +49,25 @@ export async function savePost(args: {
   authorId?: string | null
   body: unknown
   publishing: boolean
+  draftOnly?: boolean
 }): Promise<{ post: BlogPost; previousSlug: string | null }> {
-  const parsed = validateBlogWrite(args.body, args.publishing)
+  if (args.draftOnly) {
+    const decision = draftKeyDecision({
+      body: args.body,
+      existingPublished: false,
+      publishingFlag: args.publishing,
+    })
+    if (decision.ok === false) throw new BlogWriteError(decision.error, decision.status, decision.code)
+  }
+  const publishing = args.draftOnly ? false : args.publishing
+  const parsed = validateBlogWrite(args.body, publishing)
   if (parsed.ok === false) throw new BlogWriteError(parsed.error)
   const value = parsed.value
   value.content = sanitizeBlogHtml(value.content)
-  if (args.publishing && !htmlToText(value.content)) {
+  if (publishing && !htmlToText(value.content)) {
     throw new BlogWriteError('Write the post before publishing.')
   }
-  if (!value.publishDate && args.publishing) {
+  if (!value.publishDate && publishing) {
     value.publishDate = todayInAuckland()
   }
 
@@ -68,6 +79,14 @@ export async function savePost(args: {
   const existing = id ? await ref.get() : null
   if (id && !existing?.exists) throw new BlogWriteError('That post could not be found.', 404, 'not_found')
   const previous = (existing?.data() || {}) as Record<string, unknown>
+  if (args.draftOnly && previous.published === true) {
+    throw new BlogWriteError(
+      'Draft API keys cannot modify a published post.',
+      403,
+      'draft_key_published_locked'
+    )
+  }
+  if (args.draftOnly) value.published = false
   const previousSlug = typeof previous.slug === 'string' ? previous.slug : null
   const locked = previous.slugLocked === true || previous.published === true
   if (locked && previousSlug && value.slug !== previousSlug) {
@@ -94,6 +113,7 @@ export async function savePost(args: {
     featuredImageAlt: value.featuredImageAlt,
     faqs: value.faqs,
     published: value.published,
+    status: value.published ? 'published' : 'draft',
     slugLocked,
     updatedAt: FieldValue.serverTimestamp(),
   }
@@ -103,11 +123,33 @@ export async function savePost(args: {
     payload.views = 0
     payload.authorId = args.authorId || null
     payload.publishedAt = value.published ? FieldValue.serverTimestamp() : null
+  } else if (value.published && !previous.publishedAt) {
+    payload.publishedAt = FieldValue.serverTimestamp()
+  }
+
+  if (args.draftOnly) {
+    if (value.published) {
+      throw new BlogWriteError('Draft API keys cannot publish posts.', 403, 'draft_key_cannot_publish')
+    }
+    await db.runTransaction(async (tx) => {
+      const snap = await tx.get(ref)
+      if (snap.exists && snap.data()?.published === true) {
+        throw new BlogWriteError(
+          'Draft API keys cannot modify a published post.',
+          403,
+          'draft_key_published_locked'
+        )
+      }
+      if (!snap.exists) {
+        if (id) throw new BlogWriteError('That post could not be found.', 404, 'not_found')
+        tx.set(ref, payload)
+      } else {
+        tx.update(ref, payload)
+      }
+    })
+  } else if (!existing?.exists) {
     await ref.set(payload)
   } else {
-    if (value.published && !previous.publishedAt) {
-      payload.publishedAt = FieldValue.serverTimestamp()
-    }
     await ref.update(payload)
   }
 

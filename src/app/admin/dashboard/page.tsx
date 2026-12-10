@@ -22,25 +22,50 @@ export default function AdminDashboard() {
   })
   const [loading, setLoading] = useState(true)
   const [activeTab, setActiveTab] = useState('overview')
+  const [deletingId, setDeletingId] = useState<string | null>(null)
+  const [deleteError, setDeleteError] = useState('')
 
   useEffect(() => {
-    if (status === 'unauthenticated') {
+    if (status === 'loading') return
+    if (status === 'unauthenticated' || !session?.user?.email) {
       router.push('/admin/login')
-    } else if (status === 'authenticated') {
-      loadBlogs()
-      loadStats()
+      return
     }
-  }, [status])
+    loadBlogs()
+    loadStats()
+  }, [status, session?.user?.email, router])
 
   const loadBlogs = async () => {
     try {
       const res = await fetch('/api/blogs')
       if (res.ok) {
         const data = await res.json()
-        setBlogs(data)
+        setBlogs(Array.isArray(data) ? data : [])
       }
     } catch (error) {
       console.error('Error loading blogs:', error)
+    }
+  }
+
+  const deleteBlog = async (blog: { id: string; title?: string }) => {
+    const title = blog.title?.trim() || 'this post'
+    if (!window.confirm(`Delete "${title}"? This permanently removes the post.`)) return
+    setDeletingId(blog.id)
+    setDeleteError('')
+    try {
+      const res = await fetch(`/api/blogs/${encodeURIComponent(blog.id)}`, { method: 'DELETE' })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) {
+        setDeleteError(data.error || 'Could not delete that post.')
+        return
+      }
+      setBlogs((current) => current.filter((item) => item.id !== blog.id))
+      setStats((current) => ({ ...current, totalBlogs: Math.max(0, current.totalBlogs - 1) }))
+    } catch (error) {
+      console.error('Error deleting blog:', error)
+      setDeleteError('Could not delete that post.')
+    } finally {
+      setDeletingId(null)
     }
   }
 
@@ -105,7 +130,7 @@ export default function AdminDashboard() {
     )
   }
 
-  if (status === 'unauthenticated') {
+  if (status === 'unauthenticated' || !session?.user?.email) {
     return null
   }
 
@@ -308,11 +333,17 @@ export default function AdminDashboard() {
             >
               <div style={{ padding: '24px', borderBottom: '1px solid #E5E7EB' }}>
                 <h2 style={{ fontSize: '20px', fontWeight: 'bold', color: '#111827' }}>Recent Blog Posts</h2>
+                {deleteError ? (
+                  <p style={{ marginTop: '8px', color: '#991B1B', fontSize: '14px' }} role="alert">
+                    {deleteError}
+                  </p>
+                ) : null}
               </div>
 
                 {blogs.length === 0 ? (
                 <p style={{ padding: '24px', color: '#6B7280' }}>No blog posts yet. Create one to get started!</p>
               ) : (
+                <div style={{ overflowX: 'auto' }}>
                 <table style={{ width: '100%' }}>
                   <thead>
                     <tr style={{ backgroundColor: '#F9FAFB', borderBottom: '1px solid #E5E7EB' }}>
@@ -358,22 +389,41 @@ export default function AdminDashboard() {
                           </span>
                         </td>
                         <td style={{ padding: '16px', textAlign: 'center' }}>
-                          <Link
-                            href={`/admin/blog/${blog.id}`}
-                            style={{
-                              color: '#3B82F6',
-                              textDecoration: 'none',
-                              fontSize: '14px',
-                              fontWeight: '600',
-                            }}
-                          >
-                            Edit
-                          </Link>
+                          <div style={{ display: 'flex', justifyContent: 'center', gap: '16px' }}>
+                            <Link
+                              href={`/admin/blog/${blog.id}`}
+                              style={{
+                                color: '#3B82F6',
+                                textDecoration: 'none',
+                                fontSize: '14px',
+                                fontWeight: '600',
+                              }}
+                            >
+                              Edit
+                            </Link>
+                            <button
+                              type="button"
+                              onClick={() => deleteBlog(blog)}
+                              disabled={deletingId === blog.id}
+                              style={{
+                                color: '#991B1B',
+                                background: 'none',
+                                border: 'none',
+                                padding: 0,
+                                fontSize: '14px',
+                                fontWeight: '600',
+                                cursor: deletingId === blog.id ? 'wait' : 'pointer',
+                              }}
+                            >
+                              {deletingId === blog.id ? 'Deleting...' : 'Delete'}
+                            </button>
+                          </div>
                         </td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
+                </div>
               )}
             </div>
           </>

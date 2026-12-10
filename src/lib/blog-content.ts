@@ -1,4 +1,5 @@
 import sanitizeHtml from 'sanitize-html'
+import { isHtmlContent, markdownToHtml, withHeadingAnchors, type TocHeading } from './blog-markdown.ts'
 
 const ALLOWED_TAGS = [
   'h2',
@@ -15,6 +16,10 @@ const ALLOWED_TAGS = [
   'b',
   'i',
   'u',
+  's',
+  'strike',
+  'del',
+  'span',
   'blockquote',
   'code',
   'pre',
@@ -24,12 +29,27 @@ const ALLOWED_TAGS = [
   'hr',
 ]
 
+const WIDTH_STYLE = [/^(?:[1-9]\d?|100)%$/, /^\d{2,4}px$/]
+
 export function sanitizeBlogHtml(html: string): string {
   return sanitizeHtml(html || '', {
     allowedTags: ALLOWED_TAGS,
     allowedAttributes: {
       a: ['href', 'title', 'rel', 'target'],
-      img: ['src', 'alt', 'title', 'width', 'height'],
+      img: ['src', 'alt', 'title', 'width', 'height', 'class', 'style'],
+      figure: ['class', 'style', 'data-align', 'data-width'],
+      span: ['class'],
+      h2: ['id'],
+      h3: ['id'],
+      h4: ['id'],
+    },
+    allowedClasses: {
+      figure: ['blog-figure', 'align-left', 'align-center', 'align-full'],
+      span: ['blog-text-sm', 'blog-text-lg'],
+    },
+    allowedStyles: {
+      figure: { width: WIDTH_STYLE },
+      img: { width: WIDTH_STYLE },
     },
     allowedSchemes: ['http', 'https', 'mailto'],
     allowedSchemesByTag: {
@@ -47,4 +67,15 @@ export function sanitizeBlogHtml(html: string): string {
       }),
     },
   }).trim()
+}
+
+export function blogContentToHtml(content: string): string {
+  const source = content || ''
+  if (!source.trim()) return ''
+  if (isHtmlContent(source)) return sanitizeBlogHtml(source)
+  return sanitizeBlogHtml(markdownToHtml(source))
+}
+
+export function renderArticleBody(content: string): { html: string; headings: TocHeading[] } {
+  return withHeadingAnchors(blogContentToHtml(content))
 }

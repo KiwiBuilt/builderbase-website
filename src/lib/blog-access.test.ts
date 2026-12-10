@@ -158,6 +158,28 @@ describe('draft API key policy', () => {
     assert.equal(merged.title, 'Old title')
     assert.equal(merged.slug, 'old-title')
     assert.equal(merged.excerpt, 'New excerpt')
+    assert.equal(merged.showToc, true)
+    assert.equal(
+      mergeBlogWriteBody(
+        {
+          title: 'Old title',
+          slug: 'old-title',
+          excerpt: 'Old',
+          content: '<p>Old</p>',
+          metaDescription: 'Old meta',
+          keywords: 'diary',
+          category: 'Guides',
+          author: 'Corey',
+          publishDate: '2026-12-01',
+          featuredImage: '',
+          featuredImageAlt: '',
+          faqs: [],
+          showToc: false,
+        },
+        { excerpt: 'New excerpt' }
+      ).showToc,
+      false
+    )
     assert.equal(merged.status, 'draft')
     assert.equal(Object.prototype.hasOwnProperty.call(merged, 'published'), false)
     const publishPatch = mergeBlogWriteBody(

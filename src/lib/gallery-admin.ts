@@ -8,6 +8,7 @@ const MAX_BYTES = 10 * 1024 * 1024
 export type GalleryImage = {
   name: string
   url: string
+  path?: string
 }
 
 function bucketName(): string {
@@ -44,9 +45,23 @@ async function bucket() {
   return getStorage(app).bucket(bucketName())
 }
 
-function downloadUrl(name: string, bucketId: string, token: string): string {
+export function galleryDownloadUrl(name: string, bucketId: string, token: string): string {
   const base = `https://firebasestorage.googleapis.com/v0/b/${bucketId}/o/${encodeURIComponent(name)}?alt=media`
   return token ? `${base}&token=${token}` : base
+}
+
+export function galleryObjectMetadata(token: string, extra?: Record<string, string>): Record<string, string> {
+  const custom: Record<string, string> = { firebaseStorageDownloadTokens: token }
+  if (!extra) return custom
+  for (const [key, value] of Object.entries(extra)) {
+    if (!/^[A-Za-z][A-Za-z0-9_-]{0,40}$/.test(key)) continue
+    if (key === 'firebaseStorageDownloadTokens') continue
+    if (typeof value !== 'string') continue
+    const trimmed = value.trim()
+    if (!trimmed) continue
+    custom[key] = trimmed.slice(0, 500)
+  }
+  return custom
 }
 
 function tokenFrom(metadata: { metadata?: Record<string, unknown> } | undefined): string {
@@ -70,13 +85,18 @@ export async function listGalleryImages(): Promise<GalleryImage[]> {
       const name = file.name.split('/').pop() || file.name
       return {
         name,
-        url: downloadUrl(file.name, store.name, tokenFrom(file.metadata)),
+        url: galleryDownloadUrl(file.name, store.name, tokenFrom(file.metadata)),
       }
     })
     .sort((a, b) => b.name.localeCompare(a.name))
 }
 
-export async function uploadGalleryImage(file: { name: string; type: string; bytes: Buffer }): Promise<GalleryImage> {
+export async function uploadGalleryImage(file: {
+  name: string
+  type: string
+  bytes: Buffer
+  metadata?: Record<string, string>
+}): Promise<GalleryImage> {
   if (!IMAGE_TYPES.has(file.type)) {
     throw new BlogWriteError('Upload a JPEG, PNG, GIF, or WebP image.')
   }
@@ -91,10 +111,10 @@ export async function uploadGalleryImage(file: { name: string; type: string; byt
     resumable: false,
     metadata: {
       contentType: file.type,
-      metadata: { firebaseStorageDownloadTokens: token },
+      metadata: galleryObjectMetadata(token, file.metadata),
     },
   })
-  return { name, url: downloadUrl(path, store.name, token) }
+  return { name, path, url: galleryDownloadUrl(path, store.name, token) }
 }
 
 export async function deleteGalleryImage(name: string): Promise<void> {

@@ -59,11 +59,13 @@ export default function BlogPostArticle(props: BlogArticleFields) {
   return (
     <article className="blog-article">
       {props.featuredImage ? (
-        <img
-          src={props.featuredImage}
-          alt={props.featuredImageAlt || props.title}
-          className="blog-article-hero"
-        />
+        <div className="blog-reading-column blog-article-hero-wrap">
+          <img
+            src={props.featuredImage}
+            alt={props.featuredImageAlt || props.title}
+            className="blog-article-hero"
+          />
+        </div>
       ) : null}
       <div className="blog-reading-column blog-article-wrap">
         <nav className="blog-article-crumb" aria-label="Breadcrumb">

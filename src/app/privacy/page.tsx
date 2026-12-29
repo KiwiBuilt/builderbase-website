@@ -110,7 +110,7 @@ export default function PrivacyPage() {
       <ul>
         <li>Google Cloud Platform and Firebase, to host the database, files, authentication, and audit logs.</li>
         <li>Google Gemini, for assistive features inside the product. Customer business data is not used to train public AI models. People still make the business decisions.</li>
-        <li>Xero, only if you connect it. Essential does not include Xero sync. Basic and Professional, which are on the roadmap, are where Xero sync sits.</li>
+        <li>Xero, only if you connect it. Essential does not include Xero sync. Basic and Professional include Xero sync.</li>
         <li>Email delivery for trial and demo requests sent from this website, to office@builderbase.co.nz.</li>
         <li>A court, a New Zealand regulator, or another legal duty, including a request under the Commerce Act 1986, when the law requires disclosure.</li>
       </ul>

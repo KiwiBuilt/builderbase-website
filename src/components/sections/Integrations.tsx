@@ -2,7 +2,7 @@ export default function Integrations() {
   const integrations = [
     {
       name: 'Xero',
-      description: 'Xero sync is on the Basic and Professional roadmap. Essential does not include it.',
+      description: 'Xero sync is on Basic and Professional. Essential does not include it.',
       icon: '📊',
     },
     {

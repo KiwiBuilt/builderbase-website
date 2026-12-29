@@ -5,19 +5,34 @@ export const EXTRA_USER_ADDON_COPY = 'Add extra users anytime at $25/user/month 
 export const FOUNDING_MEMBER_TITLE = 'Founding member pricing'
 
 export const FOUNDING_MEMBER_BODY =
-  'Essential is the plan you can start today. Basic and Professional are on the roadmap and are not for sale yet. When you subscribe to Essential, you keep that rate for as long as you stay subscribed.'
+  'Essential is founding member pricing. When you subscribe to Essential, you keep that rate for as long as you stay subscribed. Basic and Professional are available now.'
 
 export const TRIAL_SETUP_COPY =
   'Full Essential features. We set your trial up within 24 hours. No credit card required.'
 
 export const TRIAL_FAQ_ANSWER =
-  'The free trial is the full Essential plan, not the roadmap plans. There is no credit card. Send the form and we set the trial up within 24 hours.'
+  'The free trial is the full Essential plan. There is no credit card. Send the form and we set the trial up within 24 hours. To start Basic or Professional, sign up or start a trial in the app at https://app.builderbase.co.nz, then choose the plan in Settings > Plans.'
+
+export const PAID_PLAN_START_COPY =
+  'Sign up or start a trial in the app, then choose this plan in Settings > Plans.'
 
 export const DATA_RETENTION_FAQ_ANSWER =
   'After you cancel, your data stays available for 90 days. You can export your data for free at any time, including during those 90 days.'
 
+export const BILLING_FAQ_ANSWER =
+  'Paid plans are billed monthly by card. Stripe emails a receipt each month, and invoices can be downloaded in the app.'
+
+export const CANCEL_FAQ_ANSWER =
+  'There are no refunds. If you cancel, you keep access until the end of the month you have paid for, and you can resume before then.'
+
+export const PLAN_CHANGE_FAQ_ANSWER =
+  'Upgrades take effect straight away and you pay the prorated difference. Your renewal date stays the same. Downgrades take effect at the end of the paid month.'
+
+export const FAILED_PAYMENT_FAQ_ANSWER =
+  'If a renewal payment fails, there are 5 days of grace, then the account is locked until payment is updated. Your data is never deleted.'
+
 export const XERO_FAQ_ANSWER =
-  'Xero sync is part of Basic and Professional, which are on the roadmap. Essential does not include Xero sync.'
+  'Xero sync is part of Basic and Professional. Essential does not include Xero sync.'
 
 export const CLIENT_PORTAL_FAQ_ANSWER =
   'Yes. The client portal is included on Essential. Inviting a client is optional and there is no extra portal fee. When you invite them, they see the project you share.'
@@ -38,7 +53,6 @@ export type PricingPlan = {
   usersLabel: string
   activeProjects: string
   features: string[]
-  /** Only Essential can be purchased in the live app today. */
   available: boolean
 }
 
@@ -69,7 +83,7 @@ export const PLANS: PricingPlan[] = [
   },
   {
     name: 'Basic',
-    badge: 'Roadmap',
+    badge: 'Available now',
     priceMonthly: 149,
     price: '$149',
     period: '/month',
@@ -79,7 +93,7 @@ export const PLANS: PricingPlan[] = [
     users: 5,
     usersLabel: '5 users',
     activeProjects: 'Unlimited',
-    available: false,
+    available: true,
     features: [
       'Jobs',
       'Tasks',
@@ -99,7 +113,7 @@ export const PLANS: PricingPlan[] = [
   },
   {
     name: 'Professional',
-    badge: 'Roadmap',
+    badge: 'Available now',
     priceMonthly: 349,
     price: '$349',
     period: '/month',
@@ -109,7 +123,7 @@ export const PLANS: PricingPlan[] = [
     users: 25,
     usersLabel: '25 users',
     activeProjects: 'Unlimited',
-    available: false,
+    available: true,
     features: [
       'Jobs',
       'Tasks',
@@ -146,10 +160,14 @@ export const PLANS: PricingPlan[] = [
 
 const [essential, basic, professional] = PLANS
 
-export const SITE_DESCRIPTION = `Construction management software for NZ builders. Essential is ${essential.price}/month NZD excl. GST, with ${essential.users} users and unlimited projects, and it is available now. Basic (${basic.price}) and Professional (${professional.price}), both NZD excl. GST, are on the roadmap. Free Essential trial, set up within 24 hours, no credit card. ${EXTRA_USER_ADDON_COPY}.`
+export const SITE_DESCRIPTION = `Construction management software for NZ builders. Essential is ${essential.price}/month NZD excl. GST, with ${essential.users} users and unlimited projects. Basic (${basic.price}) and Professional (${professional.price}), both NZD excl. GST, are available now. Free Essential trial, set up within 24 hours, no credit card. ${EXTRA_USER_ADDON_COPY}.`
 
-export const PRICING_FAQ_ANSWER = `Essential is ${essential.price}/month NZD excl. GST and is the plan you can start today. It includes ${essential.usersLabel} and unlimited projects. Basic (${basic.price}/month NZD excl. GST) and Professional (${professional.price}/month NZD excl. GST) are on the roadmap and cannot be purchased yet. ${EXTRA_USER_ADDON_COPY}.`
+export const PRICING_FAQ_ANSWER = `Essential is ${essential.price}/month NZD excl. GST and includes ${essential.usersLabel} and unlimited projects. Basic is ${basic.price}/month NZD excl. GST, with ${basic.usersLabel} and unlimited projects. Professional is ${professional.price}/month NZD excl. GST, with ${professional.usersLabel} and unlimited projects. Basic and Professional are available now. ${EXTRA_USER_ADDON_COPY}.`
 
 export function trialPlan(): PricingPlan {
-  return PLANS.find((plan) => plan.available) ?? essential
+  return PLANS.find((plan) => plan.name === 'Essential') ?? essential
+}
+
+export function isTrialPlan(plan: PricingPlan): boolean {
+  return plan.name === trialPlan().name
 }

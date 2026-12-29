@@ -1594,7 +1594,7 @@ html:has(.blog-article) {
 }
 
 .pricing-active-card,
-.pricing-roadmap-card {
+.pricing-paid-card {
   padding: 1.75rem 1.5rem 1.5rem;
   border-radius: 1rem;
   background: #fff;
@@ -1606,7 +1606,7 @@ html:has(.blog-article) {
 }
 
 .pricing-active-badge,
-.pricing-roadmap-badge {
+.pricing-paid-badge {
   display: inline-block;
   margin: 0 0 0.85rem;
   padding: 0.28rem 0.7rem;
@@ -1649,6 +1649,8 @@ html:has(.blog-article) {
   font: inherit;
   font-size: 1rem;
   font-weight: 800;
+  text-align: center;
+  text-decoration: none;
   cursor: pointer;
 }
 
@@ -1669,18 +1671,18 @@ html:has(.blog-article) {
   text-align: center;
 }
 
-.pricing-roadmap {
+.pricing-paid {
   margin-top: 3rem;
 }
 
-.pricing-roadmap-title {
+.pricing-paid-title {
   margin: 0;
   color: #0f2744;
   font-size: 1.7rem;
   font-weight: 800;
 }
 
-.pricing-roadmap-intro {
+.pricing-paid-intro {
   max-width: 42rem;
   margin: 0.6rem 0 1.25rem;
   color: #475569;
@@ -1688,30 +1690,25 @@ html:has(.blog-article) {
   line-height: 1.55;
 }
 
-.pricing-roadmap-grid {
+.pricing-paid-intro a {
+  color: #0f2744;
+  font-weight: 700;
+}
+
+.pricing-paid-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
 }
 
-.pricing-roadmap-card {
+.pricing-paid-card {
   border: 1px solid #dbe4ee;
   box-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
 }
 
-.pricing-roadmap-badge {
-  background: #0f2744;
-  color: #fde68a;
-}
-
-.pricing-roadmap-status {
-  margin: 1.25rem 0 0;
-  padding-top: 1rem;
-  border-top: 1px solid #e2e8f0;
-  color: #0f766e;
-  font-size: 0.92rem;
-  font-weight: 700;
-  line-height: 1.45;
+.pricing-paid-badge {
+  background: #0f766e;
+  color: #ecfdf5;
 }
 
 .pricing-faq {
@@ -1750,7 +1747,7 @@ html:has(.blog-article) {
 }
 
 @media (min-width: 800px) {
-  .pricing-roadmap-grid,
+  .pricing-paid-grid,
   .pricing-faq-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

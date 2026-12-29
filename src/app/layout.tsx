@@ -84,9 +84,7 @@ export default function RootLayout({
       availability: plan.available
         ? 'https://schema.org/InStock'
         : 'https://schema.org/OutOfStock',
-      description: plan.available
-        ? `${plan.usersLabel}, ${plan.activeProjects.toLowerCase()} projects. ${plan.price}/month NZD excl. GST. Available now.`
-        : `On the roadmap. Not yet available to purchase. ${plan.usersLabel}. ${plan.price}/month NZD excl. GST.`,
+      description: `${plan.usersLabel}, ${plan.activeProjects.toLowerCase()} projects. ${plan.price}/month NZD excl. GST. Available now.`,
     })),
   }
 

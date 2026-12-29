@@ -5,7 +5,8 @@ import { trackEvent } from '@/lib/analytics'
 import { getLeadAttribution } from '@/lib/attribution'
 import { trackGaEvent } from '@/lib/ga'
 import HoneypotField from './forms/HoneypotField'
-import { PLANS, PRICE_CURRENCY_LABEL, TRIAL_SETUP_COPY, trialPlan } from '@/lib/pricing'
+import { PRICE_CURRENCY_LABEL, TRIAL_SETUP_COPY, trialPlan } from '@/lib/pricing'
+import { APP_URL } from '@/lib/site'
 
 interface TrialModalProps {
   isOpen: boolean
@@ -17,7 +18,7 @@ export default function TrialModal({ isOpen, onClose, preSelectedPlan }: TrialMo
   const [submitted, setSubmitted] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
-  const requestedPlan = PLANS.find((plan) => plan.available && plan.name === preSelectedPlan)
+  const requestedPlan = preSelectedPlan === trialPlan().name ? trialPlan() : undefined
   const activePlan = requestedPlan ?? trialPlan()
 
   useEffect(() => {
@@ -158,26 +159,10 @@ export default function TrialModal({ isOpen, onClose, preSelectedPlan }: TrialMo
                 {activePlan.price}/month {PRICE_CURRENCY_LABEL} • {activePlan.usersLabel} • available now
               </div>
             </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '12px' }}>
-              {PLANS.filter((plan) => !plan.available).map((plan) => (
-                <div
-                  key={plan.name}
-                  style={{
-                    padding: '12px 16px',
-                    border: '2px solid #E5E7EB',
-                    borderRadius: '12px',
-                    backgroundColor: '#F9FAFB',
-                  }}
-                >
-                  <div style={{ fontWeight: 600, color: '#6B7280', fontSize: '16px' }}>
-                    {plan.name} · On the roadmap
-                  </div>
-                  <div style={{ fontSize: '14px', color: '#6B7280', marginTop: '2px' }}>
-                    {plan.price}/month {PRICE_CURRENCY_LABEL} • {plan.usersLabel} • not available to purchase yet
-                  </div>
-                </div>
-              ))}
-            </div>
+            <p style={{ margin: '12px 0 0', fontSize: '14px', color: '#6B7280', lineHeight: 1.5 }}>
+              Basic and Professional are available in the app. Sign up or start a trial at{' '}
+              <a href={APP_URL}>app.builderbase.co.nz</a>, then choose the plan in Settings &gt; Plans.
+            </p>
           </div>
 
           {/* Name */}

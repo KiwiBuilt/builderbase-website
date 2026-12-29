@@ -21,16 +21,18 @@ export async function GET() {
     `- ${EXTRA_USER_ADDON_COPY}.`,
     '- Free Essential trial. Set up within 24 hours. No credit card required.',
     '- Prices are NZD and exclude GST.',
-    '- Client portal is included on Essential. Xero sync is on Basic and Professional, which are on the roadmap.',
+    '- Paid plans are billed monthly by card. Stripe emails a receipt each month, and invoices can be downloaded in the app.',
+    '- There are no refunds. If you cancel, you keep access until the end of the month you have paid for, and you can resume before then.',
+    '- Upgrades take effect straight away and you pay the prorated difference. Your renewal date stays the same. Downgrades take effect at the end of the paid month.',
+    '- If a renewal payment fails there are 5 days of grace, then the account is locked until payment is updated. Your data is never deleted.',
+    '- Client portal is included on Essential. Xero sync is on Basic and Professional.',
     '- After cancellation, data is kept for 90 days. Company data can be exported for free at any time.',
+    '- To start Basic or Professional, sign up or start a trial at https://app.builderbase.co.nz, then choose the plan in Settings > Plans.',
     '',
     '## Plans',
-    ...PLANS.map((plan) => {
-      const status = plan.available
-        ? 'Available now.'
-        : 'On the roadmap. Not available to purchase yet.'
-      return `- ${plan.name}: ${plan.price}/month NZD excl. GST (${plan.annualPrice} annually, ${plan.annualSavings}). ${plan.usersLabel}. ${plan.activeProjects} active projects. ${status} ${plan.description} Includes: ${plan.features.join(', ')}.`
-    }),
+    ...PLANS.map((plan) =>
+      `- ${plan.name}: ${plan.price}/month NZD excl. GST (${plan.annualPrice} annually, ${plan.annualSavings}). ${plan.usersLabel}. ${plan.activeProjects} active projects. Available now. ${plan.description} Includes: ${plan.features.join(', ')}.`
+    ),
     '',
     '## Pages',
     `- Home: ${SITE_URL}/`,

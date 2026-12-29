@@ -3,19 +3,26 @@
 import { useState, useEffect } from 'react'
 import { trackEvent } from '@/lib/analytics'
 import {
+  BILLING_FAQ_ANSWER,
+  CANCEL_FAQ_ANSWER,
   CLIENT_PORTAL_FAQ_ANSWER,
   CREW_SITE_ACCESS_FAQ_ANSWER,
   DATA_RETENTION_FAQ_ANSWER,
   EXTRA_USER_ADDON_COPY,
+  FAILED_PAYMENT_FAQ_ANSWER,
   FOUNDING_MEMBER_BODY,
   FOUNDING_MEMBER_TITLE,
+  PAID_PLAN_START_COPY,
+  PLAN_CHANGE_FAQ_ANSWER,
   PLANS,
   PRICE_CURRENCY_LABEL,
   PRICING_FAQ_ANSWER,
   TRIAL_FAQ_ANSWER,
   XERO_FAQ_ANSWER,
+  isTrialPlan,
   type PricingPlan,
 } from '@/lib/pricing'
+import { APP_URL } from '@/lib/site'
 import TrialModal from '../TrialModal'
 
 function PlanFacts({ plan }: { plan: PricingPlan }) {
@@ -48,7 +55,7 @@ function PlanFacts({ plan }: { plan: PricingPlan }) {
         </div>
       </div>
       <div style={{ fontSize: '12px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '12px' }}>
-        {plan.available ? 'Included' : 'Planned'}
+        Included
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
         {plan.features.map((feature) => (
@@ -67,8 +74,8 @@ function PlanFacts({ plan }: { plan: PricingPlan }) {
 export default function Pricing() {
   const [modalOpen, setModalOpen] = useState(false)
   const [selectedPlan, setSelectedPlan] = useState<string | undefined>(undefined)
-  const activePlans = PLANS.filter((plan) => plan.available)
-  const roadmapPlans = PLANS.filter((plan) => !plan.available)
+  const trialPlans = PLANS.filter((plan) => isTrialPlan(plan))
+  const paidPlans = PLANS.filter((plan) => plan.available && !isTrialPlan(plan))
 
   useEffect(() => {
     trackEvent({ event: 'pricing_viewed' })
@@ -92,7 +99,7 @@ export default function Pricing() {
         </div>
 
         <div className="pricing-active-list">
-          {activePlans.map((plan) => (
+          {trialPlans.map((plan) => (
             <article key={plan.name} className="pricing-active-card">
               {plan.badge ? <p className="pricing-active-badge">{plan.badge}</p> : null}
               <h3 className="pricing-plan-name">{plan.name}</h3>
@@ -113,19 +120,24 @@ export default function Pricing() {
           ))}
         </div>
 
-        <div className="pricing-roadmap">
-          <h3 className="pricing-roadmap-title">On the roadmap</h3>
-          <p className="pricing-roadmap-intro">
-            Basic and Professional are later plans. They are priced here so you can see where the product is going. They cannot be purchased yet, and they are not part of the Essential trial.
+        <div className="pricing-paid">
+          <h3 className="pricing-paid-title">Basic and Professional</h3>
+          <p className="pricing-paid-intro">
+            Basic and Professional are available now. Start in the app at{' '}
+            <a href={APP_URL}>app.builderbase.co.nz</a>
+            : sign up or start a trial, then choose the plan in Settings &gt; Plans.
           </p>
-          <div className="pricing-roadmap-grid">
-            {roadmapPlans.map((plan) => (
-              <article key={plan.name} className="pricing-roadmap-card">
-                <p className="pricing-roadmap-badge">{plan.badge || 'Roadmap'}</p>
+          <div className="pricing-paid-grid">
+            {paidPlans.map((plan) => (
+              <article key={plan.name} className="pricing-paid-card">
+                <p className="pricing-paid-badge">{plan.badge || 'Available now'}</p>
                 <h3 className="pricing-plan-name">{plan.name}</h3>
                 <p className="pricing-plan-description">{plan.description}</p>
                 <PlanFacts plan={plan} />
-                <p className="pricing-roadmap-status">Not open for purchase yet. Essential is the plan you can start today.</p>
+                <a href={APP_URL} className="pricing-trial-button">
+                  Start in the app
+                </a>
+                <p className="pricing-trial-note">{PAID_PLAN_START_COPY}</p>
               </article>
             ))}
           </div>
@@ -136,6 +148,10 @@ export default function Pricing() {
           <div className="pricing-faq-grid">
             {[
               { q: 'What are the monthly prices?', a: PRICING_FAQ_ANSWER },
+              { q: 'How does billing work?', a: BILLING_FAQ_ANSWER },
+              { q: 'What happens if I cancel?', a: CANCEL_FAQ_ANSWER },
+              { q: 'How do upgrades and downgrades work?', a: PLAN_CHANGE_FAQ_ANSWER },
+              { q: 'What if a renewal payment fails?', a: FAILED_PAYMENT_FAQ_ANSWER },
               { q: 'Can the crew use it on site?', a: CREW_SITE_ACCESS_FAQ_ANSWER },
               { q: 'Is the client portal included?', a: CLIENT_PORTAL_FAQ_ANSWER },
               { q: 'Can I integrate with Xero?', a: XERO_FAQ_ANSWER },

@@ -68,8 +68,8 @@ export default function AboutPage() {
 
       <h2>Try Essential</h2>
       <p>
-        Essential is the plan you can start today: $69 a month, NZD excluding GST, for 5 users and unlimited
-        projects. {TRIAL_SETUP_COPY}
+        Essential is $69 a month, NZD excluding GST, for 5 users and unlimited
+        projects. {TRIAL_SETUP_COPY} Basic ($149/month) and Professional ($349/month) are available now in the app.
       </p>
       <p>
         <Link href="/#pricing">See pricing</Link>

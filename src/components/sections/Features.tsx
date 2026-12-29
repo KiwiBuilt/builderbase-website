@@ -94,9 +94,9 @@ export default function Features() {
         </div>
 
         <div style={{ marginTop: '28px', padding: '20px 24px', borderRadius: '16px', border: '1px solid #99f6e4', background: '#f0fdfa' }}>
-          <h3 style={{ margin: '0 0 8px', color: '#0f2744', fontSize: '1.25rem', fontWeight: 800 }}>Xero sync is on the roadmap</h3>
+          <h3 style={{ margin: '0 0 8px', color: '#0f2744', fontSize: '1.25rem', fontWeight: 800 }}>Xero sync on Basic and Professional</h3>
           <p style={{ margin: 0, color: '#134e4a', lineHeight: 1.6 }}>
-            Basic and Professional will include Xero sync. Essential does not. The client portal is included on Essential.
+            Basic and Professional include Xero sync. Essential does not. The client portal is included on Essential.
           </p>
         </div>
 

@@ -18,7 +18,7 @@ export default function BlogPostCta() {
           Request free trial
         </button>
         <Link href="/#pricing" className="blog-post-cta-secondary">
-          See Essential pricing
+          See pricing
         </Link>
       </div>
       <TrialModal isOpen={open} onClose={() => setOpen(false)} />

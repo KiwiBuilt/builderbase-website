@@ -5,7 +5,7 @@ import { SITE_NAME, SITE_OG_IMAGE_URL, SITE_URL } from '@/lib/site'
 
 const title = `Privacy Policy | ${SITE_NAME}`
 const description =
-  'How BuilderBase collects, uses, and keeps personal information under the New Zealand Privacy Act 2020, including free data export and 90-day retention after cancellation.'
+  'How BuilderBase collects, uses, and keeps personal information under the New Zealand Privacy Act 2020, including free data export. Data is never deleted after cancellation.'
 
 export const metadata: Metadata = {
   title,
@@ -122,7 +122,7 @@ export default function PrivacyPage() {
         <li>Ask for access to personal information we hold about you (IPP 6).</li>
         <li>Ask us to correct it if it is wrong (IPP 7).</li>
         <li>Export your company dataset for free, at any time, as structured JSON from Company Settings → Export Data. There is no export fee.</li>
-        <li>Ask us to delete an account. After you cancel a subscription, active data is kept for 90 days and can then be permanently deleted. Export during those 90 days if you still need it.</li>
+        <li>Your data is never deleted. After you cancel a subscription, a cancelled or downgraded plan takes effect at the end of the paid month. If a renewal payment fails, there are 5 days of grace, then the account locks, and the data is kept. There are no refunds. You can export your company data for free at any time.</li>
         <li>Complain to us, or to the Office of the Privacy Commissioner at privacy.org.nz.</li>
       </ul>
 

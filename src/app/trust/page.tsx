@@ -93,14 +93,15 @@ export default function TrustPage() {
         Traffic is encrypted in transit, and stored data is encrypted at rest.
       </p>
 
-      <h2>Leaving, exporting, and the 90 days after</h2>
+      <h2>Leaving, exporting, and keeping your data</h2>
       <p>
         You can export your company data for free at any time from Company Settings, as structured JSON. You do
         not pay an extra fee to take your data with you.
       </p>
       <p>
-        If you cancel, the workspace is kept for 90 days so you can export or come back. After those 90 days it
-        can be permanently deleted. Export before the 90 days end if you still need the records.
+        If you cancel or downgrade, the change takes effect at the end of the paid month. Your data is never
+        deleted, so you can export or come back. There are no refunds. If a renewal payment fails, there are 5
+        days of grace, then the account locks, and the data is kept.
       </p>
       <p>
         The same commitments are written up in the <Link href="/privacy">privacy policy</Link>. Questions about

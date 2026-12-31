@@ -17,7 +17,7 @@ export const PAID_PLAN_START_COPY =
   'Sign up or start a trial in the app, then choose this plan in Settings > Plans.'
 
 export const DATA_RETENTION_FAQ_ANSWER =
-  'After you cancel, your data stays available for 90 days. You can export your data for free at any time, including during those 90 days.'
+  'Your data is never deleted. After you cancel, you keep access until the end of the month you have paid for. You can export your data for free at any time.'
 
 export const BILLING_FAQ_ANSWER =
   'Paid plans are billed monthly by card. Stripe emails a receipt each month, and invoices can be downloaded in the app.'
@@ -46,8 +46,6 @@ export type PricingPlan = {
   priceMonthly: number
   price: string
   period: string
-  annualPrice: string
-  annualSavings: string
   description: string
   users: number
   usersLabel: string
@@ -63,8 +61,6 @@ export const PLANS: PricingPlan[] = [
     priceMonthly: 69,
     price: '$69',
     period: '/month',
-    annualPrice: '$750',
-    annualSavings: 'Save 9% annually',
     description: 'Core job costing tools for the work you run today: site diaries, change orders, timesheets, and invoicing.',
     users: 5,
     usersLabel: '5 users',
@@ -87,8 +83,6 @@ export const PLANS: PricingPlan[] = [
     priceMonthly: 149,
     price: '$149',
     period: '/month',
-    annualPrice: '$1490',
-    annualSavings: 'Save 17% annually',
     description: 'Essential features for small teams and independent contractors',
     users: 5,
     usersLabel: '5 users',
@@ -117,8 +111,6 @@ export const PLANS: PricingPlan[] = [
     priceMonthly: 349,
     price: '$349',
     period: '/month',
-    annualPrice: '$3490',
-    annualSavings: 'Save 17% annually',
     description: 'Full-featured platform for growing construction teams',
     users: 25,
     usersLabel: '25 users',

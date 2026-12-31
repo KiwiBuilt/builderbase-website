@@ -26,12 +26,12 @@ export async function GET() {
     '- Upgrades take effect straight away and you pay the prorated difference. Your renewal date stays the same. Downgrades take effect at the end of the paid month.',
     '- If a renewal payment fails there are 5 days of grace, then the account is locked until payment is updated. Your data is never deleted.',
     '- Client portal is included on Essential. Xero sync is on Basic and Professional.',
-    '- After cancellation, data is kept for 90 days. Company data can be exported for free at any time.',
+    '- Your data is never deleted. After cancellation, access continues until the end of the paid month. Company data can be exported for free at any time.',
     '- To start Basic or Professional, sign up or start a trial at https://app.builderbase.co.nz, then choose the plan in Settings > Plans.',
     '',
     '## Plans',
     ...PLANS.map((plan) =>
-      `- ${plan.name}: ${plan.price}/month NZD excl. GST (${plan.annualPrice} annually, ${plan.annualSavings}). ${plan.usersLabel}. ${plan.activeProjects} active projects. Available now. ${plan.description} Includes: ${plan.features.join(', ')}.`
+      `- ${plan.name}: ${plan.price}/month NZD excl. GST. ${plan.usersLabel}. ${plan.activeProjects} active projects. Available now. ${plan.description} Includes: ${plan.features.join(', ')}.`
     ),
     '',
     '## Pages',

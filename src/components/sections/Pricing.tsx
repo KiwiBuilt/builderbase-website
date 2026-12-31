@@ -32,12 +32,6 @@ function PlanFacts({ plan }: { plan: PricingPlan }) {
         <span style={{ fontSize: '40px', fontWeight: 800, color: '#0f2744', lineHeight: 1 }}>{plan.price}</span>
         <span style={{ color: '#475569' }}>{plan.period}</span>
         <div style={{ marginTop: '6px', fontSize: '13px', fontWeight: 700, color: '#0f766e' }}>{PRICE_CURRENCY_LABEL}</div>
-        {plan.annualPrice ? (
-          <div style={{ marginTop: '8px', fontSize: '13px', color: '#64748b' }}>
-            <span style={{ color: '#0f766e', fontWeight: 700 }}>{plan.annualSavings}. </span>
-            {plan.annualPrice}/year billed annually, {PRICE_CURRENCY_LABEL}.
-          </div>
-        ) : null}
       </div>
       <div style={{ marginBottom: '16px', paddingBottom: '16px', borderBottom: '1px solid #E5E7EB' }}>
         <div style={{ fontSize: '12px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '8px' }}>

@@ -50,7 +50,7 @@ describe('public pricing copy', () => {
     assert.equal(PLANS.some((plan) => /enterprise/i.test(plan.name)), false)
   })
 
-  it('states NZD excl. GST, a 24-hour Essential trial, 90-day retention, and free export', () => {
+  it('states NZD excl. GST, a 24-hour Essential trial, data that is never deleted, and free export', () => {
     assert.match(EXTRA_USER_ADDON_COPY, /\$25\/user\/month/)
     assert.match(EXTRA_USER_ADDON_COPY, /NZD excl\. GST/)
     assert.match(PRICING_FAQ_ANSWER, /\$69\/month NZD excl\. GST/)
@@ -74,9 +74,12 @@ describe('public pricing copy', () => {
     assert.doesNotMatch(TRIAL_FAQ_ANSWER, /all features/i)
     assert.doesNotMatch(TRIAL_FAQ_ANSWER, /roadmap/i)
     assert.match(PAID_PLAN_START_COPY, /Settings > Plans/)
-    assert.match(DATA_RETENTION_FAQ_ANSWER, /90 days/)
+    assert.match(DATA_RETENTION_FAQ_ANSWER, /never deleted/)
+    assert.match(DATA_RETENTION_FAQ_ANSWER, /end of the month you have paid for/)
     assert.match(DATA_RETENTION_FAQ_ANSWER, /free/)
-    assert.doesNotMatch(DATA_RETENTION_FAQ_ANSWER, /30 days/)
+    assert.doesNotMatch(DATA_RETENTION_FAQ_ANSWER, /90 days|30 days/)
+    assert.equal(PLANS.some((plan) => 'annualPrice' in plan || 'annualSavings' in plan), false)
+    assert.doesNotMatch(`${PRICING_FAQ_ANSWER} ${SITE_DESCRIPTION} ${BILLING_FAQ_ANSWER}`, /annual/i)
     assert.match(XERO_FAQ_ANSWER, /Essential does not include Xero sync/)
     assert.doesNotMatch(XERO_FAQ_ANSWER, /roadmap/i)
     assert.match(CLIENT_PORTAL_FAQ_ANSWER, /included on Essential/)
@@ -101,5 +104,6 @@ describe('public pricing copy', () => {
     assert.match(FAILED_PAYMENT_FAQ_ANSWER, /5 days/)
     assert.match(FAILED_PAYMENT_FAQ_ANSWER, /locked until payment is updated/)
     assert.match(FAILED_PAYMENT_FAQ_ANSWER, /never deleted/)
+    assert.match(DATA_RETENTION_FAQ_ANSWER, /never deleted/)
   })
 })

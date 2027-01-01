@@ -5,7 +5,7 @@ import { SITE_NAME, SITE_OG_IMAGE_URL, SITE_URL } from '@/lib/site'
 
 const title = `Trust | ${SITE_NAME}`
 const description =
-  'Kiwi Built owns BuilderBase. Your rates, margins, and clients stay in your company. Support cannot open your workspace without a code you generate.'
+  'Kiwi Built owns BuilderBase. Your rates, margins, and clients stay in your company. Support access to a subscriber workspace needs a code you generate.'
 
 export const metadata: Metadata = {
   title,
@@ -55,15 +55,14 @@ export default function TrustPage() {
 
       <h2>Support needs a code you issue</h2>
       <p>
-        Nobody on the BuilderBase team can open your company because they feel like helping. Support access
-        waits on you.
+        Support access to a subscriber workspace waits on a code from that company.
       </p>
       <ul>
-        <li>You generate a temporary support code in your account and tie it to a support ticket.</li>
-        <li>Without that code, support cannot enter the workspace.</li>
-        <li>The code is time-limited. It is not a standing key.</li>
+        <li>An owner, admin, or manager generates a temporary support code and ties it to a support ticket.</li>
+        <li>Support uses that code to enter the subscriber workspace.</li>
+        <li>The code expires after 2 hours. It is not a standing key.</li>
         <li>While a session is open, your team sees a banner that names the support session and the page being viewed.</li>
-        <li>Anyone in the company can end the session from that banner. Access stops immediately.</li>
+        <li>Anyone in the company can end the session from that banner.</li>
       </ul>
 
       <h2>If we are competing for the same job</h2>
@@ -80,28 +79,30 @@ export default function TrustPage() {
 
       <h2>What gets written down</h2>
       <p>
-        Support sessions and database activity are audit logged. A support session records the ticket, when it
-        started and ended, the pages visited, and whether you or support closed it. Google Cloud Audit Logs and
-        the Firestore audit trail are append-only. They are there so access can be checked later, not so it can
-        be quietly edited.
+        We log administrative access and support sessions, and we keep those logs so they cannot be edited in the
+        normal course of use. A support session records the ticket, when it started and ended, the pages visited,
+        and whether you or support closed it.
       </p>
 
       <h2>Where it is hosted</h2>
       <p>
         BuilderBase runs on Google Cloud and Firebase. Structured business data is in Firestore. Files and sign-in
-        are handled by Firebase Storage and Firebase Auth. The primary data region is Australia and New Zealand.
-        Traffic is encrypted in transit, and stored data is encrypted at rest.
+        are handled by Firebase Storage and Firebase Auth. Those providers may process data in the regions where
+        their services run. Traffic is encrypted in transit, and stored data is encrypted at rest.
       </p>
 
       <h2>Leaving, exporting, and keeping your data</h2>
       <p>
-        You can export your company data for free at any time from Company Settings, as structured JSON. You do
-        not pay an extra fee to take your data with you.
+        You can export your company data for free at any time from Company Settings, as JSON and CSV. You do
+        not pay an extra fee to take your data with you. If the account is locked, the account owner can still
+        open Company Settings and export.
       </p>
       <p>
-        If you cancel or downgrade, the change takes effect at the end of the paid month. Your data is never
-        deleted, so you can export or come back. There are no refunds. If a renewal payment fails, there are 5
-        days of grace, then the account locks, and the data is kept.
+        If you cancel or downgrade, the change takes effect at the end of the paid month. We keep the data so you
+        can export it or come back. There are no refunds. If a renewal payment fails, there are 5 days of grace,
+        then the account locks, and the data is kept. If the account owner asks us in writing to delete the
+        company&apos;s data, we will delete it within 30 days, apart from records we must keep by law and backups,
+        which roll off in the normal cycle.
       </p>
       <p>
         The same commitments are written up in the <Link href="/privacy">privacy policy</Link>. Questions about

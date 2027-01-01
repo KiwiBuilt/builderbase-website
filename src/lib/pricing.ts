@@ -17,7 +17,7 @@ export const PAID_PLAN_START_COPY =
   'Sign up or start a trial in the app, then choose this plan in Settings > Plans.'
 
 export const DATA_RETENTION_FAQ_ANSWER =
-  'Your data is never deleted. After you cancel, you keep access until the end of the month you have paid for. You can export your data for free at any time.'
+  'We keep your company data after you cancel so you can export it or come back. After you cancel, you keep access until the end of the month you have paid for. You can export your data for free at any time. If the account owner asks us in writing to delete the company data, we will delete it within 30 days, apart from records we must keep by law and backups, which roll off in the normal cycle.'
 
 export const BILLING_FAQ_ANSWER =
   'Paid plans are billed monthly by card. Stripe emails a receipt each month, and invoices can be downloaded in the app.'
@@ -29,7 +29,7 @@ export const PLAN_CHANGE_FAQ_ANSWER =
   'Upgrades take effect straight away and you pay the prorated difference. Your renewal date stays the same. Downgrades take effect at the end of the paid month.'
 
 export const FAILED_PAYMENT_FAQ_ANSWER =
-  'If a renewal payment fails, there are 5 days of grace, then the account is locked until payment is updated. Your data is never deleted.'
+  'If a renewal payment fails, there are 5 days of grace, then the account is locked until payment is updated. The data is kept so the account owner can export it or update payment. The account owner can still export from Company Settings while the account is locked.'
 
 export const XERO_FAQ_ANSWER =
   'Xero sync is part of Basic and Professional. Essential does not include Xero sync.'

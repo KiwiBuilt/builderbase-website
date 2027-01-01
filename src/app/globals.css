@@ -1498,13 +1498,21 @@ html:has(.blog-article) {
   line-height: 1.7;
 }
 
-.info-page-body ul {
+.info-page-body ul,
+.info-page-body ol {
   margin: 0 0 1rem;
   padding-left: 1.35rem;
   color: #334155;
   font-size: 1.05rem;
   line-height: 1.65;
+}
+
+.info-page-body ul {
   list-style: disc;
+}
+
+.info-page-body ol {
+  list-style: decimal;
 }
 
 .info-page-body li + li {
